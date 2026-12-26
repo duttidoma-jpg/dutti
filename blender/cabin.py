@@ -1,5 +1,5 @@
 """Домик в Blender: python cabin.py ПАПКА РЕЖИМ ШИРИНА СЭМПЛЫ [кадры]
-Режимы: fly (пролёт в окно, FLY кадров), dim / lit (цикл у камина, LOOP кадров)."""
+Режимы: fly (пролёт в окно, FLY кадров), dim / lit (цикл у камина, LOOP кадров), far (домик вдали)."""
 import bpy, math, random, sys
 from mathutils import Vector, Matrix, noise
 OUT, MODE, W, SPP = sys.argv[1], sys.argv[2], int(sys.argv[3]), int(sys.argv[4])
@@ -340,8 +340,13 @@ def pose(i):
 rd = sc.render; rd.engine = 'CYCLES'; cy = sc.cycles; cy.samples = SPP; cy.use_denoising = True; cy.denoiser = 'OPENIMAGEDENOISE'; cy.use_adaptive_sampling = True; cy.adaptive_threshold = .04
 cy.max_bounces = 5; cy.diffuse_bounces = 3; cy.glossy_bounces = 2; cy.transparent_max_bounces = 6; cy.caustics_reflective = cy.caustics_refractive = False; cy.sample_clamp_indirect = 3
 rd.resolution_x = W; rd.resolution_y = W*16//9; rd.use_persistent_data = True; sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Medium High Contrast'; sc.view_settings.exposure = .75
+if MODE == 'far': FR = [0]
 for i in FR:
-    pose(i); rd.filepath = f'{OUT}/{MODE}_{i:03d}.png'; bpy.ops.render.render(write_still=True)
+    pose(i)
+    if MODE == 'far':
+        a, b = Vector((-3, -19.5, 3.2)), Vector((.3, 0, 5.2)); cam.location = a; cam.rotation_euler = (b-a).to_track_quat('-Z', 'Y').to_euler(); cd.angle = math.radians(62); spill.energy = 150
+        for e, s in sashes: e.rotation_euler = (0, 0, 0)
+    rd.filepath = f'{OUT}/{MODE}_{i:03d}.png'; bpy.ops.render.render(write_still=True)
 
 if MODE == 'fly':
     from bpy_extras.object_utils import world_to_camera_view as wc

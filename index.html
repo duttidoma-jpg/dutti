@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru"><head><meta charset="utf-8">
-<title>Домик на год</title>
+<title>Лесной домик</title>
+<meta name="claude:search" content="Новогодняя открытка: заснеженный лесной домик, в окно которого можно заглянуть, комната с камином и ёлкой и гирлянда, где каждую пятницу года загорается новый огонёк с вопросом, предсказанием или игрой. Похоже на адвент-календарь.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#14294f">
 <link rel="icon" href="data:,">
@@ -9,25 +10,25 @@
 <style>
 :root{color-scheme:light;--ink:#2b1a33;--lamp:#ffd479;--berry:#a92f48}
 *{box-sizing:border-box;min-width:0}
-html{background:#e9f1f8;scroll-behavior:smooth}
-body{margin:0;min-height:100vh;color:#fff;font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;background:#e9f1f8}
+html{background:#10224a;scroll-behavior:smooth}
+body{margin:0;min-height:100vh;color:#fff;font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;background:#10224a}
 header{position:relative;z-index:1;text-align:center;padding:max(26px,env(safe-area-inset-top)) 20px 0}
 h1,h2{font-family:"Yeseva One",Georgia,serif;font-weight:400;line-height:1.1;margin:0;text-wrap:balance}
 h1{font-size:clamp(32px,9vw,46px)}
-header p{margin:8px auto 0;max-width:34ch;min-height:3em}
-main{overflow-x:clip}
-#sky{background:linear-gradient(#10224a,#2d5688 55%,#d99a9b 92%,#e9f1f8);padding-bottom:1px}
-#house{display:block;width:min(100%,470px);margin:-6px auto 0;overflow:visible}
-#house [role=button]{cursor:pointer;outline:none}
-#house [role=button]:focus-visible .frame{stroke:#fff;stroke-width:4}
-.new .glow{animation:g 2.2s ease-in-out infinite}@keyframes g{50%{opacity:.25}}
-.lights{pointer-events:none}.lights circle{animation:g 2s ease-in-out infinite}
+header p{margin:12px auto 0;max-width:38ch;text-wrap:pretty}
+#sky{overflow-x:clip;background:linear-gradient(#10224a,#152a52)}
+#months{max-width:620px;margin:22px auto 0}#months section{position:relative}
+#months h3{font:400 22px/1 "Yeseva One",Georgia,serif;margin:0;text-align:center;position:relative;top:6px}#months h3::first-letter{text-transform:uppercase}
+#months svg{display:block;width:100%;overflow:visible;font-family:Nunito,system-ui,sans-serif}
+#months [role=button]{cursor:pointer;outline:none}#months [role=button]:focus-visible .frame{stroke:#fff;stroke-width:5}
+#months .glow{pointer-events:none}.new .glow{animation:g 2.2s ease-in-out infinite}@keyframes g{50%{opacity:.3}}
+#status{font-weight:700;min-height:1.5em}
+#far{display:block;width:100%;height:min(150vw,760px);object-fit:cover;object-position:50% 100%;margin-top:-40px;-webkit-mask:linear-gradient(#0000,#000 38%);mask:linear-gradient(#0000,#000 38%)}
 #snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
 #dlg{border:0;padding:0;width:min(100% - 32px,460px);max-height:none;overflow:visible;background:none;color:var(--ink);perspective:1100px}
 .card{max-height:86vh;overflow:auto;border-radius:20px;background:#ffe2a0;box-shadow:0 20px 60px #0a1430aa;border:5px solid #fff3d6}
-.leaf{position:absolute;top:0;bottom:0;width:50%;pointer-events:none;border:9px solid #fff3d6;backface-visibility:visible;background:linear-gradient(#fff3d6,#fff3d6) 50% 50%/6px 100% no-repeat,linear-gradient(#fff3d6,#fff3d6) 50% 50%/100% 6px no-repeat,linear-gradient(135deg,#3c6ea0,#1b2f5c 55%,#5a86b5)}
-.leaf.l{left:0;transform-origin:0 50%;border-radius:20px 0 0 20px;animation:ol 1.3s .15s cubic-bezier(.5,0,.2,1) both}.leaf.r{right:0;transform-origin:100% 50%;border-radius:0 20px 20px 0;animation:or 1.3s .15s cubic-bezier(.5,0,.2,1) both}
-@keyframes ol{80%{opacity:1}to{transform:rotateY(-125deg);opacity:0;visibility:hidden}}@keyframes or{80%{opacity:1}to{transform:rotateY(125deg);opacity:0;visibility:hidden}}
+.leaf{position:absolute;inset:0;pointer-events:none;border-radius:20px;border:5px solid #fff3d6;transform-origin:0 50%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-50 -50 100 100'%3E%3Cpath d='M0-34 9-12 33-10 15 6 21 30 0 17-21 30-15 6-33-10-9-12z' fill='%23ffd479'/%3E%3C/svg%3E") 50% 50%/110px no-repeat #a92f48;animation:ol 1.2s .2s cubic-bezier(.5,0,.2,1) both}
+@keyframes ol{75%{opacity:1}to{transform:rotateY(-125deg);opacity:0;visibility:hidden}}
 #hero{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;background:#1b335f}
 #view{position:absolute;bottom:0;left:50%;--w:min(100vw,56.25vh);--w:min(100vw,56.25svh);width:var(--w);height:calc(var(--w)*16/9);transform:translateX(-50%)}
 #view img,#view video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -64,18 +65,18 @@ textarea{font:inherit;width:100%;min-height:84px;padding:12px;border:2px solid #
 .ball{justify-self:center;width:200px;height:200px;border-radius:50%;padding:36px;text-align:center;color:#fff;background:radial-gradient(circle at 35% 28%,#5577a8,#1b2f5c 60%)}
 .field{position:relative;height:250px;border-radius:12px;background:#1d3a68;overflow:hidden;touch-action:manipulation}
 .field button{position:absolute;width:60px;height:60px;padding:8px;background:none}
-@media(prefers-reduced-motion:reduce){.new .glow,.lights circle,.leaf{animation:none!important}.leaf{display:none}#fire{animation:none!important}html{scroll-behavior:auto!important}#snow{display:none}}
+@media(prefers-reduced-motion:reduce){.new .glow,.leaf{animation:none!important}.leaf{display:none}#fire{animation:none!important}html{scroll-behavior:auto!important}#snow{display:none}}
 </style></head><body>
 <section id="hero" data-state="out">
-<div id="view"><img id="out" src="media/out.jpg" alt="Заснеженный бревенчатый домик в ночном лесу: горит окно, рядом снеговик"><video id="fly" src="media/fly.mp4" muted playsinline preload="auto"></video><video id="dim" src="media/dim.mp4" muted playsinline loop preload="auto"></video><video id="lit" src="media/lit.mp4" muted playsinline loop preload="auto"></video><i id="fire"></i><button id="tap" aria-label="Заглянуть в окно домика"></button></div>
+<div id="view"><img id="out" src="media/out.jpg" alt="Заснеженный бревенчатый домик в ночном лесу: горит окно, рядом снеговик"><video id="fly" src="media/fly.mp4" muted playsinline preload="auto"></video><video id="dim" src="media/dim.mp4" muted playsinline loop preload="none"></video><video id="lit" src="media/lit.mp4" muted playsinline loop preload="none"></video><i id="fire"></i><button id="tap" aria-label="Заглянуть в окно домика"></button></div>
 <i id="shade"></i><div id="talk"><h1 id="hi">С наступающим!</h1><p id="line" aria-live="polite"></p></div>
-<div id="acts"><button class="main" id="next">Заглянуть в окно</button><div><a class="btn soft" id="down" href="#year">52 окна на год</a><button class="soft" id="music" aria-pressed="false">Включить музыку</button><button class="soft" id="leave">На улицу</button></div></div>
+<div id="acts"><button class="main" id="next">Заглянуть в окно</button><div><a class="btn soft" id="down" href="#year">Гирлянда на год</a><button class="soft" id="music" aria-pressed="false">Включить музыку</button><button class="soft" id="leave">На улицу</button></div></div>
 </section>
-<div id="sky"><header id="year"><h2 id="hi2">Твои окна на 2027-й</h2><p id="status"></p></header>
-<main><svg id="house" viewBox="0 0 400 790" role="group" aria-label="Дом с 52 окнами"></svg></main></div>
+<div id="sky"><header id="year"><h2 id="hi2"></h2><p id="about"></p><p id="status"></p></header>
+<main id="months"></main><img id="far" src="media/far.jpg" alt="" loading="lazy"></div>
 <canvas id="snow" aria-hidden="true"></canvas>
 <dialog id="dlg" aria-labelledby="dt"><div class="card"><div class="in" id="box"></div></div><button id="x" aria-label="Закрыть"><svg width="20" height="20" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M3 3 17 17M17 3 3 17"/></svg></button></dialog>
-<noscript>Чтобы зажечь окна, нужен JavaScript.</noscript>
+<noscript>Чтобы зажечь огоньки, нужен JavaScript.</noscript>
 <script src="content.js"></script>
 <script>{
 const G=window.GIFT,$=s=>document.querySelector(s),box=$('#box'),dlg=$('#dlg');
@@ -95,58 +96,36 @@ const pick=a=>a[Math.floor(Math.random()*a.length)];
 const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e};
 const btn=(text,cls,fn)=>{const b=el('button',text,cls);b.type='button';b.onclick=fn;return b};
 
-// окна заполняются снизу вверх: сначала четыре у двери, потом этажи
-const pos=i=>i<4?[[75,125,275,325][i],672]:[75+(i-4)%6*50,592-Math.floor((i-4)/6)*51];
-const tree=(x,y,s,c)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-5 0h10v14h-10z" fill="#3c2a3a"/><path d="M0-120Q14-84 34-72 20-70 16-70 28-42 48-32 30-28 24-30 38-8 58 0H-58Q-38-8-24-30-30-28-48-32-28-42-16-70-20-70-34-72-14-84 0-120" fill="${c}"/><path d="M0-120Q14-84 34-72 14-74 0-88-14-74-34-72-14-84 0-120M-24-30Q0-52 24-30 38-8 58 0 24-10 0-22-24-10-58 0-38-8-24-30" fill="#eef5fb"/></g>`;
-const stars=Array.from({length:46},(_,i)=>`<circle cx="${(i*197)%1700-650}" cy="${(i*83)%300-70}" r="${1+i%3*.5}"/>`).join('');
-const inside=i=>[
- '<path d="M-9 17v-5h18v5zM-6 12l2-8h8l2 8z" fill="#a92f48"/><path d="M0 4V-3M0 1Q-8-1-7-8 0-7 0 1 1-8 8-8 7 0 0 1" stroke="#386b52" fill="#386b52"/>',
- '<path d="M-6 17Q-10 2-5-2L-6-9-1-5H3L8-9 7-1Q12 8 7 17z" fill="#5a3550"/>',
- '<path d="M0-10 9 5H4L11 17H-11L-4 5H-9z" fill="#386b52"/>',
- '<path d="M0-18V-7" stroke="#5a3550" stroke-width="2"/><path d="M-9 1Q-7-8 0-8T9 1z" fill="#a92f48"/>',
- '<path d="M-15-18H-5Q-6 3-15 9zM15-18H5Q6 3 15 9z" fill="#d9663f"/>'
-][i%5];
+const star=-1,cols=['#ffc552','#ff5d4d','#5cb8ff','#66d487','#ff9ad0'];
+const bulb=(x,y,i,o,r,label,name)=>{const c=cols[(i+5)%5],n=r&&!o;
+ return `<g role="button" tabindex="0" data-i="${i}" class="${n?'new':''}" transform="translate(${x} ${y})" aria-label="${name}"><rect x="-33" y="-12" width="66" height="96" fill="transparent"/>
+ ${r?`<circle class="glow" cy="29" r="${n?46:36}" fill="url(#g${(i+5)%5})"/>`:''}
+ ${i===star?`<path d="M0-4V8" stroke="#0a142b" stroke-width="2"/><path class="frame" d="M0 5l8 16 18 3-13 12 3 18-16-9-16 9 3-18-13-12 18-3z" fill="${r?'#ffd479':'#2b3d63'}" stroke="${r?'#fff3d6':'#4d6391'}" stroke-width="2" stroke-linejoin="round"/>`
+ :`<path d="M-6-5H6V9H-6z" fill="#17233f"/><path d="M-6-1H6M-6 4H6" stroke="#32456e" stroke-width="1.5"/><path class="frame" d="M-6 9C-20 18-20 34-11 44-6 50-2 54 0 56 2 54 6 50 11 44 20 34 20 18 6 9z" fill="${r?c:'#2b3d63'}" stroke="${r?'#fff8e6':'#4d6391'}" stroke-width="${n?2.5:1.5}"/>${r?`<path d="M0 20q-7 9-1 22 8-11 1-22" fill="#fffbe8"/>`:''}<path d="M-9 20q-4 8 0 16" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" opacity="${r?.85:.25}"/>`}
+ <text y="78" text-anchor="middle" fill="${r?'#fff':'#b3c3e2'}" font-size="15" font-weight="${n?700:400}">${label}</text></g>`};
+const defs=`<defs>${cols.map((c,k)=>`<radialGradient id="g${k}"><stop stop-color="${c}" stop-opacity=".75"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient>`).join('')}</defs>`;
+const waiting=()=>[...G.windows.keys()].filter(i=>ready(i)&&!S.open[i]);
 function draw(){
- const f=finale(),near=[...G.windows.keys()].filter(i=>ready(i)&&!S.open[i]);
- const wins=G.windows.map((_,i)=>{const[x,y]=pos(i),o=S.open[i],r=ready(i),lit=o||r;
-  return `<g role="button" tabindex="0" data-i="${i}" class="${r&&!o?'new':''}" transform="translate(${x} ${y})" aria-label="Окно ${i+1}, ${o?'открыто':r?'можно открыть':'загорится '+fmt(day(i))}"><rect x="-25" y="-25" width="50" height="51" fill="transparent"/>
-  ${r&&!o?'<rect class="glow" x="-22" y="-25" width="44" height="48" rx="8" fill="#ffd479" opacity=".7"/>':''}
-  <rect class="frame" x="-20" y="-22" width="40" height="42" rx="3" fill="${lit?'#ffd479':'#2c2145'}" stroke="${lit?'#fff3d6':'#d98a90'}" stroke-width="2.5"/>
-  ${o?`<g transform="scale(1.15)">${inside(i)}</g>`:r?'':'<path d="M-18-6 0-20H8L-18 2z" fill="#4a3a66"/>'}
-  <path d="M0-21V19M-19-3H19" stroke="${lit?'#fff3d6':'#d98a90'}" stroke-width="1.8"/><path d="M-23 20Q-10 14 1 18T23 20Q22 25 10 23-4 27-23 23z" fill="#fff"/></g>`}).join('');
- $('#house').innerHTML=`<defs><linearGradient id="w" x2="1"><stop stop-color="#c2455a"/><stop offset="1" stop-color="#93293f"/></linearGradient><linearGradient id="s" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#cfe0ef"/></linearGradient></defs>
- <g fill="#fff" opacity=".8">${stars}</g><circle cx="345" cy="48" r="25" fill="#fff0c9"/><circle cx="335" cy="42" r="22" fill="#1c3866"/>
- <path d="M-1000 560Q-700 430-420 540T60 500 480 520 900 470 1500 560V800H-1000z" fill="#7f9fc4"/>
- <path d="M-1000 650Q-600 540-250 630T400 600 1000 590 1500 640V800H-1000z" fill="#b4cbe2"/>
- ${[-560,-430,-330,-210,-110,520,610,740,860,980].map((x,i)=>tree(x,668+i%3*14,1+i%4*.22,i%2?'#2d5a63':'#24485a')).join('')}
- <path d="M-1000 700Q-500 640 0 690T700 680 1500 700V1500H-1000z" fill="url(#s)"/>
- <path d="M280 60h32v75h-32z" fill="#7c2236"/><path d="M275 62Q277 47 296 49T317 62z" fill="#fff"/>
- <path d="M40 190H360V722H40z" fill="url(#w)"/><path d="M200 45 372 194H28z" fill="url(#w)"/>
- <path d="M40 190H360V204H40z" fill="#7c2236" opacity=".5"/>
- <path d="M200 26 392 190Q396 206 381 206 372 208 366 200L200 62 34 200Q28 210 18 206 4 206 8 190z" fill="url(#s)"/>
- ${wins}
- <path d="M40 624H360V632H40z" fill="#7c2236" opacity=".5"/>
- <g role="button" tabindex="0" data-door="1" aria-label="Дверь, письмо"><path class="frame" d="M168 722V668Q168 642 200 642T232 668V722z" fill="${f?'#ffd479':'#25506a'}" stroke="#fff3d6" stroke-width="4"/><circle cx="200" cy="676" r="14" fill="none" stroke="#5f9a72" stroke-width="7"/><path d="M200 690l-8 8 8-3 8 3z" fill="#e2485f" stroke="#e2485f" stroke-width="3"/><circle cx="223" cy="694" r="3" fill="#ffd479"/></g>
- <path d="M150 722H250V734H150z" fill="#dce8f3"/><path d="M138 734H262V748H138z" fill="#fff"/>
- <g role="button" tabindex="0" data-mood="1" aria-label="Вернуться в лесной домик"><circle cx="200" cy="140" r="66" fill="#ffd479" opacity=".22"/><path class="frame" d="M150 180V136Q150 88 200 88T250 136V180z" fill="#ffd479" stroke="#fff3d6" stroke-width="4"/><path d="M200 102l12 20h-6l13 20h-7l15 24h-54l15-24h-7l13-20h-6z" fill="#2f6b4a"/><path d="M195 166h10v11h-10z" fill="#5a3325"/><path d="M200 94l3 6 6 1-4 5 1 6-6-3-6 3 1-6-4-5 6-1z" fill="#e2485f"/>${[[196,122],[206,134],[193,143],[209,155],[190,159],[200,151]].map(([x,y],k)=>`<circle cx="${x}" cy="${y}" r="2.6" fill="${['#ffd479','#e2485f','#fff'][k%3]}"/>`).join('')}<path d="M157 162h16v15h-16z" fill="#a92f48"/><path d="M163 162h4v15h-4z" fill="#fff3d6"/><path d="M228 166h15v11h-15z" fill="#25506a"/><path d="M234 166h3v11h-3z" fill="#fff3d6"/><path d="M143 180Q170 172 200 177T257 180Q256 188 230 185 190 191 143 185z" fill="#fff"/></g>
- <g class="lights">${Array.from({length:23},(_,k)=>{const u=k/22,x=24+u*352,y=x<200?198-(x-24)*.79:59+(x-200)*.79;return `<circle cx="${x}" cy="${y+12+(k%2)*4}" r="4.2" fill="${['#ffd479','#ff6b5e','#7fd6ff','#8fe08a'][k%4]}" style="animation-delay:${k%4*.5}s"/>`}).join('')}${Array.from({length:17},(_,k)=>`<circle cx="${48+k*19}" cy="${627+Math.sin((k%4)/4*Math.PI)*8}" r="3.6" fill="${['#ffd479','#ff6b5e','#7fd6ff','#8fe08a'][k%4]}" style="animation-delay:${k%4*.5}s"/>`).join('')}</g>
- <path d="M20 728Q60 704 105 722T140 734L120 752H10zM260 734Q300 706 340 722T390 740L370 756H270z" fill="#fff"/>
- ${tree(8,744,.95,'#2d5a63')}${tree(394,750,.8,'#24485a')}`;
- const next=[...G.windows.keys()].find(i=>!ready(i));
- $('#hi').textContent='С наступающим, '+G.name+'!';
- $('#status').textContent=f&&S.open.door!=='end'?'Год прошёл. Загляни за дверь.':!S.open.door?'Начни с двери, там письмо.':near.length?(near.length===1?`Горит окно ${near[0]+1}. Нажми на него.`:`Ждут тебя: ${near.length}. Нажми на любое светящееся окно.`):next!=null?`Следующее окно загорится ${fmt(day(next))}.`:'Все окна горят.';
+ const f=finale(),near=waiting(),by=[];
+ G.windows.forEach((_,i)=>{const d=day(i),k=d.getFullYear()*12+d.getMonth();(by.find(m=>m.k===k)||(by.push({k,d,a:[]}),by.at(-1))).a.push(i)});
+ $('#months').innerHTML=by.map((m,q)=>{const items=q===by.length-1?[...m.a,star]:m.a,n=items.length,y=x=>16+30*(1-((x-190)/190)**2);
+  return `<section><h3>${m.d.toLocaleDateString('ru-RU',{month:'long'})}</h3><svg viewBox="0 0 380 134" role="group">${q?'':defs}<path d="M-400 16Q-200 46 0 16 190 76 380 16 580 46 780 16" fill="none" stroke="#0a142b" stroke-width="3.5"/>${items.map((i,j)=>{const x=190+(j-(n-1)/2)*(n>4?70:84),o=i===star?S.open.end:S.open[i],r=i===star?f:ready(i),d=i===star?new Date(Y,11,31):day(i);return bulb(x,y(x)+4,i,o,r,d.getDate(),`${fmt(d)}: ${o?'открыто':r?'можно открыть':'ещё не горит'}`)}).join('')}</svg></section>`}).join('');
+ const nx=[...G.windows.keys()].find(i=>!ready(i));
+ $('#hi').textContent='С наступающим, '+G.name+'!';$('#hi2').textContent=G.year.title;$('#about').textContent=G.year.text;
+ $('#status').textContent=f&&!S.open.end?'Загорелась звезда. Нажми на неё.':near.length?(near.length===1?`Горит огонёк за ${fmt(day(near[0]))}. Нажми на него.`:`Тебя ждут огоньки: ${near.length}.`):nx!=null?`Следующий загорится ${fmt(day(nx))}.`:'Вся гирлянда горит.';
 }
-function show(title,...kids){const h=el('h2',title);h.id='dt';box.replaceChildren(h,...kids);if(!dlg.open){document.querySelectorAll('.leaf').forEach(e=>e.remove());dlg.append(el('i',null,'leaf l'),el('i',null,'leaf r'));dlg.showModal()}$('.card').scrollTop=0}
+function show(title,...kids){const h=el('h2',title);h.id='dt';box.replaceChildren(h,...kids);if(!dlg.open){document.querySelectorAll('.leaf').forEach(e=>e.remove());dlg.append(el('i',null,'leaf'));dlg.showModal()}$('.card').scrollTop=0}
 function send(text){
  if(G.telegram){const a=el('a','Отправить в Telegram','btn main');a.href=`https://t.me/${encodeURIComponent(G.telegram)}?text=${encodeURIComponent(text)}`;a.target='_blank';a.rel='noopener';return a}
  const b=btn(navigator.share?'Поделиться ответом':'Скопировать ответ','main',async()=>{
-  if(navigator.share){try{await navigator.share({text})}catch(e){}return}
+  if(navigator.share){try{await navigator.share({text});return}catch(e){if(e.name==='AbortError')return}}
   try{await navigator.clipboard.writeText(text);b.textContent='Скопировано'}catch(e){b.textContent='Не вышло. Выдели текст и скопируй сам'}});
  return b}
-function letter(){const f=finale(),L=f?G.finale:G.hello;show(L.title,...L.text.map(t=>el('p',t)),...(G.from?[el('p',G.from)]:[]),btn('К окнам','main',()=>dlg.close()));S.open.door=f?'end':'start';save();draw()}
+function letter(){if(!finale()){show('Звезда ждёт праздника',el('p','Она загорится 31 декабря, последней.'),btn('Хорошо, подожду','main',()=>dlg.close()));return}
+ S.open.end=1;save();draw();show(G.finale.title,...G.finale.text.map(t=>el('p',t)),...(G.from?[el('p',G.from)]:[]),btn('Закрыть','main',()=>dlg.close()))}
 function question(i){const w=G.windows[i],a=S.ans[i];
  const set=v=>{S.ans[i]=v;save();question(i)};
- if(a!=null){show(w.q,el('p',a,'ans'),el('p',w.after),...(w.me?[el('p','А вот мой ответ:'),el('p',w.me,'ans')]:[]),send(`Окно ${i+1}. ${w.q}\n${a}`),btn('Ответить иначе','',()=>{delete S.ans[i];save();question(i)}),el('small','Ответ хранится только в этом телефоне, пока ты сама его не отправишь.'));return}
+ if(a!=null){show(w.q,el('p',a,'ans'),el('p',w.after),...(w.me?[el('p','А вот мой ответ:'),el('p',w.me,'ans')]:[]),send(`${fmt(day(i))}. ${w.q}\n${a}`),btn('Ответить иначе','',()=>{delete S.ans[i];save();question(i)}),el('small','Ответ хранится только в этом телефоне, пока ты сама его не отправишь.'));return}
  const t=el('textarea');t.id='answer';t.maxLength=600;t.setAttribute('aria-label','Твой ответ');t.placeholder=w.a?'Или свой вариант':'Твой ответ';
  show(w.q,...(w.a||[]).map(o=>btn(o,'',()=>set(o))),t,btn('Готово','main',()=>t.value.trim()?set(t.value.trim()):t.focus()))}
 const cookieSvg='<svg viewBox="0 0 90 70" width="100%" aria-hidden="true"><path d="M6 48Q4 10 45 8T84 48Q82 64 62 60 50 56 45 42 40 56 28 60 8 64 6 48z" fill="#d98c3c"/><path d="M12 42Q14 16 45 14 28 22 22 46z" fill="#f0b266"/></svg>';
@@ -164,7 +143,7 @@ function game(i){clearInterval(timer);const f=el('div',null,'field'),p=el('p',S.
   timer=setInterval(()=>{t--;label();if(t<=0){clearInterval(timer);s.remove();const best=Math.max(n,S.ans[i]||0);S.ans[i]=best;save();p.textContent=`Поймано: ${n}. Рекорд: ${best}`;go.textContent='Ещё раз';go.hidden=false;box.querySelector('.main.btn')?.remove();const sh=send(`Мой рекорд по снежинкам: ${best}. Побьёшь?`);sh.classList.add('btn');go.after(sh)}},1000)});
  show(G.windows[i].q,f,p,go)}
 function open(i){
- if(!ready(i)){show('Здесь пока темно',el('p',`Окно ${i+1} загорится ${fmt(day(i))}.`),btn('Хорошо, подожду','main',()=>dlg.close()));return}
+ if(!ready(i)){show('Ещё не горит',el('p',`Этот огонёк загорится ${fmt(day(i))}.`),btn('Хорошо, подожду','main',()=>dlg.close()));return}
  S.open[i]=1;save();draw();({choice:question,text:question,cookie,ball,game})[G.windows[i].t](i)}
 // музыкальная шкатулка: Jingle Bells (1857), [нота, длительность]
 const tune=[[76,1],[76,1],[76,2],[76,1],[76,1],[76,2],[76,1],[79,1],[72,1.5],[74,.5],[76,4],[77,1],[77,1],[77,1.5],[77,.5],[77,1],[76,1],[76,1],[76,.5],[76,.5],[76,1],[74,1],[74,1],[76,1],[74,2],[79,2],[76,1],[76,1],[76,2],[76,1],[76,1],[76,2],[76,1],[79,1],[72,1.5],[74,.5],[76,4],[77,1],[77,1],[77,1.5],[77,.5],[77,1],[76,1],[76,1],[76,.5],[76,.5],[79,1],[79,1],[77,1],[74,1],[72,4]];
@@ -179,19 +158,20 @@ const state=v=>{hero.dataset.state=v;const m=G.mood,inn=v==='in'||v==='lit',end=
  $('#leave').hidden=!inn;$('#down').hidden=inn&&!(v==='lit'&&end);$('#music').hidden=v==='fly'};
 const play=v=>v.play().catch(()=>{});
 // без видео (экономия заряда, старый браузер) просто переходим к следующему кадру
-function enter(){const my=++run,f=$('#fly');page=-1;const done=()=>{if(my!==run||hero.dataset.state!=='fly')return;play($('#dim'));state('in')};
+function enter(){const my=++run,f=$('#fly');for(const v of['#dim','#lit'])if($(v).preload!=='auto'){$(v).preload='auto';$(v).load()}page=-1;const done=()=>{if(my!==run||hero.dataset.state!=='fly')return;play($('#dim'));state('in')};
  if(still){f.currentTime=f.duration||9;state('fly');done();return}
  f.currentTime=0;f.onended=done;play(f);state('fly');
  let seen=-1;const watch=()=>{if(my!==run||hero.dataset.state!=='fly')return;if(f.currentTime===seen)done();else{seen=f.currentTime;setTimeout(watch,1500)}};setTimeout(watch,2500)}
 function leave(){run++;page=-1;music(false);for(const v of['fly','dim','lit'])$('#'+v).pause();state('out')}
-const mood=()=>{scrollTo(0,0);if(hero.dataset.state==='out')enter()};
 $('#tap').onclick=enter;$('#leave').onclick=leave;$('#music').onclick=()=>music(!playing);
 next.onclick=()=>{const v=hero.dataset.state;if(v==='out')return enter();page++;if(v==='in'){play($('#lit'));if(playing)[84,88,91].forEach((n,i)=>ding(n,i*.1,.08))}state('lit')};
 state('out');
 let last;
-const act=e=>{const g=e.target.closest('[role=button]');if(!g)return;if(g.dataset.mood){last='[data-mood]';mood();return}last=g.dataset.door?'[data-door]':`[data-i="${g.dataset.i}"]`;g.dataset.door?letter():open(+g.dataset.i)};
-$('#house').addEventListener('click',act);
-$('#house').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();act(e)}});
+const act=e=>{const g=e.target.closest('[role=button]');if(!g)return;const i=+g.dataset.i;last=`[data-i="${i}"]`;i===star?letter():open(i)};
+$('#months').addEventListener('click',act);
+$('#months').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();act(e)}});
+// сразу к тому огоньку, который её ждёт
+$('#down').onclick=e=>{const i=waiting()[0];if(i>4){e.preventDefault();$(`[data-i="${i}"]`).scrollIntoView({block:'center',behavior:still?'auto':'smooth'})}};
 $('#x').onclick=()=>dlg.close();
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 dlg.addEventListener('close',()=>{clearInterval(timer);if(last)$(last)?.focus({preventScroll:true})});
