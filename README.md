@@ -4,6 +4,7 @@
 
 - `content.js`: все тексты, имя, подпись и ник в Telegram
 - `index.html`: сам домик
+- `scene.js`: 3D-комната, собирается из `src/scene.js` (`npm install && npm run build`)
 - `print/`: QR и бирки для печати
 - Проверка будущей даты: `index.html?date=2027-06-01` (прогресс хранится отдельно)
 

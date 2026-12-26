@@ -20,9 +20,20 @@ main{overflow-x:clip}
 #house [role=button]{cursor:pointer;outline:none}
 #house [role=button]:focus-visible .frame{stroke:#fff;stroke-width:4}
 .new .glow{animation:g 2.2s ease-in-out infinite}@keyframes g{50%{opacity:.25}}
+.lights{pointer-events:none}.lights circle{animation:g 2s ease-in-out infinite}
 #snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
-dialog{border:0;padding:0;width:min(100% - 32px,460px);max-height:88vh;overflow:auto;border-radius:20px;background:#ffe2a0;color:var(--ink);box-shadow:0 20px 60px #0a1430aa}
-dialog::backdrop{background:#0c1836cc}
+#dlg{border:0;padding:0;width:min(100% - 32px,460px);max-height:none;overflow:visible;background:none;color:var(--ink);perspective:1100px}
+.card{max-height:86vh;overflow:auto;border-radius:20px;background:#ffe2a0;box-shadow:0 20px 60px #0a1430aa;border:5px solid #fff3d6}
+.leaf{position:absolute;top:0;bottom:0;width:50%;pointer-events:none;border:9px solid #fff3d6;backface-visibility:visible;background:linear-gradient(#fff3d6,#fff3d6) 50% 50%/6px 100% no-repeat,linear-gradient(#fff3d6,#fff3d6) 50% 50%/100% 6px no-repeat,linear-gradient(135deg,#3c6ea0,#1b2f5c 55%,#5a86b5)}
+.leaf.l{left:0;transform-origin:0 50%;border-radius:20px 0 0 20px;animation:ol 1.3s .15s cubic-bezier(.5,0,.2,1) both}.leaf.r{right:0;transform-origin:100% 50%;border-radius:0 20px 20px 0;animation:or 1.3s .15s cubic-bezier(.5,0,.2,1) both}
+@keyframes ol{80%{opacity:1}to{transform:rotateY(-125deg);opacity:0;visibility:hidden}}@keyframes or{80%{opacity:1}to{transform:rotateY(125deg);opacity:0;visibility:hidden}}
+#room{border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;background:#0f2145;color:#fff;overflow:hidden}
+#stage{position:absolute;inset:0;cursor:grab}#stage canvas{display:block}
+#say{position:absolute;left:0;right:0;bottom:0;padding:70px max(20px,env(safe-area-inset-right)) max(22px,env(safe-area-inset-bottom));background:linear-gradient(#0c142f00,#0c142fe6 45%);pointer-events:none}
+#say>div{max-width:560px;margin:auto;display:grid;gap:14px}#say p{margin:0;font-size:19px;line-height:1.45;text-align:center;text-wrap:pretty}#say button{pointer-events:auto}
+.tools{display:flex;gap:10px;justify-content:center}.tools button{background:#ffffff26;color:#fff}.tools .arrow{width:48px;padding:0;text-align:center}
+#rx{position:absolute;right:max(14px,env(safe-area-inset-right));top:max(14px,env(safe-area-inset-top));width:48px;padding:0;background:#0c142f99;color:#fff}#rx svg{display:block;margin:auto}#say button:focus-visible,#rx:focus-visible{outline-color:#fff}
+#dlg::backdrop{background:#0c1836cc}
 .in{padding:26px 24px 24px;display:grid;gap:14px}
 .in p{margin:0}.in small{font-size:14px}h2{font-size:28px;padding-right:44px}
 button,.btn{font:700 17px/1.25 Nunito,system-ui,sans-serif;min-height:48px;padding:11px 18px;border:0;border-radius:12px;background:#fff;color:var(--ink);text-align:left;cursor:pointer;text-decoration:none}
@@ -36,12 +47,13 @@ textarea{font:inherit;width:100%;min-height:84px;padding:12px;border:2px solid #
 .ball{justify-self:center;width:200px;height:200px;border-radius:50%;padding:36px;text-align:center;color:#fff;background:radial-gradient(circle at 35% 28%,#5577a8,#1b2f5c 60%)}
 .field{position:relative;height:250px;border-radius:12px;background:#1d3a68;overflow:hidden;touch-action:manipulation}
 .field button{position:absolute;width:60px;height:60px;padding:8px;background:none}
-@media(prefers-reduced-motion:reduce){.new .glow{animation:none}#snow{display:none}}
+@media(prefers-reduced-motion:reduce){.new .glow,.lights circle,.leaf{animation:none!important}.leaf{display:none}#snow{display:none}}
 </style></head><body>
 <header><h1 id="hi">Домик на год</h1><p id="status"></p></header>
 <main><svg id="house" viewBox="0 0 400 790" role="group" aria-label="Дом с 52 окнами"></svg></main>
 <canvas id="snow" aria-hidden="true"></canvas>
-<dialog id="dlg" aria-labelledby="dt"><div class="in" id="box"></div><button id="x" aria-label="Закрыть"><svg width="20" height="20" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M3 3 17 17M17 3 3 17"/></svg></button></dialog>
+<dialog id="dlg" aria-labelledby="dt"><div class="card"><div class="in" id="box"></div></div><button id="x" aria-label="Закрыть"><svg width="20" height="20" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M3 3 17 17M17 3 3 17"/></svg></button></dialog>
+<dialog id="room" aria-label="Новогодняя комната"><div id="stage"></div><div id="say"><div><p id="line" aria-live="polite"></p><button class="main" id="next"></button><div class="tools"><button class="arrow" id="left" aria-label="Посмотреть левее">←</button><button id="music" aria-pressed="false">Включить музыку</button><button class="arrow" id="right" aria-label="Посмотреть правее">→</button></div></div></div><button id="rx" aria-label="Закрыть окно"><svg width="20" height="20" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M3 3 17 17M17 3 3 17"/></svg></button></dialog>
 <noscript>Чтобы зажечь окна, нужен JavaScript.</noscript>
 <script src="content.js"></script>
 <script>{
@@ -62,8 +74,8 @@ const pick=a=>a[Math.floor(Math.random()*a.length)];
 const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e};
 const btn=(text,cls,fn)=>{const b=el('button',text,cls);b.type='button';b.onclick=fn;return b};
 
-// окна заполняются снизу вверх, последнее под самой крышей
-const pos=i=>i<48?[75+i%6*50,592-Math.floor(i/6)*51]:i<51?[150+(i-48)*50,158]:[200,102];
+// окна заполняются снизу вверх: сначала четыре у двери, потом этажи
+const pos=i=>i<4?[[75,125,275,325][i],672]:[75+(i-4)%6*50,592-Math.floor((i-4)/6)*51];
 const tree=(x,y,s,c)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-5 0h10v14h-10z" fill="#3c2a3a"/><path d="M0-120Q14-84 34-72 20-70 16-70 28-42 48-32 30-28 24-30 38-8 58 0H-58Q-38-8-24-30-30-28-48-32-28-42-16-70-20-70-34-72-14-84 0-120" fill="${c}"/><path d="M0-120Q14-84 34-72 14-74 0-88-14-74-34-72-14-84 0-120M-24-30Q0-52 24-30 38-8 58 0 24-10 0-22-24-10-58 0-38-8-24-30" fill="#eef5fb"/></g>`;
 const stars=Array.from({length:46},(_,i)=>`<circle cx="${(i*197)%1700-650}" cy="${(i*83)%300-70}" r="${1+i%3*.5}"/>`).join('');
 const inside=i=>[
@@ -77,10 +89,10 @@ function draw(){
  const f=finale(),near=[...G.windows.keys()].filter(i=>ready(i)&&!S.open[i]);
  const wins=G.windows.map((_,i)=>{const[x,y]=pos(i),o=S.open[i],r=ready(i),lit=o||r;
   return `<g role="button" tabindex="0" data-i="${i}" class="${r&&!o?'new':''}" transform="translate(${x} ${y})" aria-label="Окно ${i+1}, ${o?'открыто':r?'можно открыть':'загорится '+fmt(day(i))}"><rect x="-25" y="-25" width="50" height="51" fill="transparent"/>
-  ${r&&!o?'<rect class="glow" x="-22" y="-25" width="44" height="50" rx="12" fill="#ffd479" opacity=".7"/>':''}
-  <rect class="frame" x="-16" y="-19" width="32" height="37" rx="3" fill="${lit?'#ffd479':'#2c2145'}" stroke="${lit?'#fff3d6':'#d98a90'}" stroke-width="2.5"/>
-  ${o?inside(i):r?'':'<path d="M-14-6 0-17H7L-14 1z" fill="#4a3a66"/>'}
-  <path d="M0-18V17M-15-3H15" stroke="${lit?'#fff3d6':'#d98a90'}" stroke-width="1.8"/><path d="M-20 18H20V21Q14 23 10 21-2 25-20 21z" fill="#fff"/><path d="M-20 18Q-10 13 1 16T20 18z" fill="#fff"/></g>`}).join('');
+  ${r&&!o?'<rect class="glow" x="-22" y="-25" width="44" height="48" rx="8" fill="#ffd479" opacity=".7"/>':''}
+  <rect class="frame" x="-20" y="-22" width="40" height="42" rx="3" fill="${lit?'#ffd479':'#2c2145'}" stroke="${lit?'#fff3d6':'#d98a90'}" stroke-width="2.5"/>
+  ${o?`<g transform="scale(1.15)">${inside(i)}</g>`:r?'':'<path d="M-18-6 0-20H8L-18 2z" fill="#4a3a66"/>'}
+  <path d="M0-21V19M-19-3H19" stroke="${lit?'#fff3d6':'#d98a90'}" stroke-width="1.8"/><path d="M-23 20Q-10 14 1 18T23 20Q22 25 10 23-4 27-23 23z" fill="#fff"/></g>`}).join('');
  $('#house').innerHTML=`<defs><linearGradient id="w" x2="1"><stop stop-color="#c2455a"/><stop offset="1" stop-color="#93293f"/></linearGradient><linearGradient id="s" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#cfe0ef"/></linearGradient></defs>
  <g fill="#fff" opacity=".8">${stars}</g><circle cx="345" cy="48" r="25" fill="#fff0c9"/><circle cx="335" cy="42" r="22" fill="#1c3866"/>
  <path d="M-1000 560Q-700 430-420 540T60 500 480 520 900 470 1500 560V800H-1000z" fill="#7f9fc4"/>
@@ -95,14 +107,15 @@ function draw(){
  <path d="M40 624H360V632H40z" fill="#7c2236" opacity=".5"/>
  <g role="button" tabindex="0" data-door="1" aria-label="Дверь, письмо"><path class="frame" d="M168 722V668Q168 642 200 642T232 668V722z" fill="${f?'#ffd479':'#25506a'}" stroke="#fff3d6" stroke-width="4"/><circle cx="200" cy="676" r="14" fill="none" stroke="#5f9a72" stroke-width="7"/><path d="M200 690l-8 8 8-3 8 3z" fill="#e2485f" stroke="#e2485f" stroke-width="3"/><circle cx="223" cy="694" r="3" fill="#ffd479"/></g>
  <path d="M150 722H250V734H150z" fill="#dce8f3"/><path d="M138 734H262V748H138z" fill="#fff"/>
- ${[100,300].map(x=>`<path d="M${x} 722V668" stroke="#3c2a3a" stroke-width="4"/><circle cx="${x}" cy="660" r="24" fill="#ffd479" opacity=".25"/><rect x="${x-8}" y="648" width="16" height="22" rx="3" fill="#ffd479" stroke="#3c2a3a" stroke-width="3"/><path d="M${x-12} 648Q${x} 636 ${x+12} 648z" fill="#fff"/>`).join('')}
+ <g role="button" tabindex="0" data-mood="1" aria-label="Большое окно, новогоднее настроение"><circle cx="200" cy="140" r="66" fill="#ffd479" opacity=".22"/><path class="frame" d="M150 180V136Q150 88 200 88T250 136V180z" fill="#ffd479" stroke="#fff3d6" stroke-width="4"/><path d="M200 102l12 20h-6l13 20h-7l15 24h-54l15-24h-7l13-20h-6z" fill="#2f6b4a"/><path d="M195 166h10v11h-10z" fill="#5a3325"/><path d="M200 94l3 6 6 1-4 5 1 6-6-3-6 3 1-6-4-5 6-1z" fill="#e2485f"/>${[[196,122],[206,134],[193,143],[209,155],[190,159],[200,151]].map(([x,y],k)=>`<circle cx="${x}" cy="${y}" r="2.6" fill="${['#ffd479','#e2485f','#fff'][k%3]}"/>`).join('')}<path d="M157 162h16v15h-16z" fill="#a92f48"/><path d="M163 162h4v15h-4z" fill="#fff3d6"/><path d="M228 166h15v11h-15z" fill="#25506a"/><path d="M234 166h3v11h-3z" fill="#fff3d6"/><path d="M143 180Q170 172 200 177T257 180Q256 188 230 185 190 191 143 185z" fill="#fff"/></g>
+ <g class="lights">${Array.from({length:23},(_,k)=>{const u=k/22,x=24+u*352,y=x<200?198-(x-24)*.79:59+(x-200)*.79;return `<circle cx="${x}" cy="${y+12+(k%2)*4}" r="4.2" fill="${['#ffd479','#ff6b5e','#7fd6ff','#8fe08a'][k%4]}" style="animation-delay:${k%4*.5}s"/>`}).join('')}${Array.from({length:17},(_,k)=>`<circle cx="${48+k*19}" cy="${627+Math.sin((k%4)/4*Math.PI)*8}" r="3.6" fill="${['#ffd479','#ff6b5e','#7fd6ff','#8fe08a'][k%4]}" style="animation-delay:${k%4*.5}s"/>`).join('')}</g>
  <path d="M20 728Q60 704 105 722T140 734L120 752H10zM260 734Q300 706 340 722T390 740L370 756H270z" fill="#fff"/>
  ${tree(8,744,.95,'#2d5a63')}${tree(394,750,.8,'#24485a')}`;
  const next=[...G.windows.keys()].find(i=>!ready(i));
  $('#hi').textContent=G.name+', это твой домик';
- $('#status').textContent=f&&S.open.door!=='end'?'Год прошёл. Загляни за дверь.':!S.open.door?'Начни с двери, там письмо.':near.length?(near.length===1?`Горит окно ${near[0]+1}. Нажми на него.`:`Ждут тебя: ${near.length}. Нажми на любое светящееся окно.`):next!=null?`Следующее окно загорится ${fmt(day(next))}.`:'Все окна горят.';
+ $('#status').textContent=f&&S.open.door!=='end'?'Год прошёл. Загляни за дверь.':!S.open.door?'Начни с двери, там письмо.':near.length?(near.length===1?`Горит окно ${near[0]+1}. Нажми на него.`:`Ждут тебя: ${near.length}. Нажми на любое светящееся окно.`):next!=null?`Следующее окно загорится ${fmt(day(next))}. А большое под крышей открыто всегда.`:'Все окна горят.';
 }
-function show(title,...kids){const h=el('h2',title);h.id='dt';box.replaceChildren(h,...kids);if(!dlg.open)dlg.showModal();dlg.scrollTop=0}
+function show(title,...kids){const h=el('h2',title);h.id='dt';box.replaceChildren(h,...kids);if(!dlg.open){document.querySelectorAll('.leaf').forEach(e=>e.remove());dlg.append(el('i',null,'leaf l'),el('i',null,'leaf r'));dlg.showModal()}$('.card').scrollTop=0}
 function send(text){
  if(G.telegram){const a=el('a','Отправить в Telegram','btn main');a.href=`https://t.me/${encodeURIComponent(G.telegram)}?text=${encodeURIComponent(text)}`;a.target='_blank';a.rel='noopener';return a}
  const b=btn(navigator.share?'Поделиться ответом':'Скопировать ответ','main',async()=>{
@@ -132,14 +145,31 @@ function game(i){clearInterval(timer);const f=el('div',null,'field'),p=el('p',S.
 function open(i){
  if(!ready(i)){show('Здесь пока темно',el('p',`Окно ${i+1} загорится ${fmt(day(i))}.`),btn('Хорошо, подожду','main',()=>dlg.close()));return}
  S.open[i]=1;save();draw();({choice:question,text:question,cookie,ball,game})[G.windows[i].t](i)}
+// музыкальная шкатулка: Jingle Bells (1857), [нота, длительность]
+const tune=[[76,1],[76,1],[76,2],[76,1],[76,1],[76,2],[76,1],[79,1],[72,1.5],[74,.5],[76,4],[77,1],[77,1],[77,1.5],[77,.5],[77,1],[76,1],[76,1],[76,.5],[76,.5],[76,1],[74,1],[74,1],[76,1],[74,2],[79,2],[76,1],[76,1],[76,2],[76,1],[76,1],[76,2],[76,1],[79,1],[72,1.5],[74,.5],[76,4],[77,1],[77,1],[77,1.5],[77,.5],[77,1],[76,1],[76,1],[76,.5],[76,.5],[79,1],[79,1],[77,1],[74,1],[72,4]];
+let ac,mt,playing=false;
+const ding=(m,at=0,v=.12)=>{if(!ac)return;for(const[h,g]of[[1,1],[3,.22],[5.4,.07]]){const o=ac.createOscillator(),a=ac.createGain(),t=ac.currentTime+at;o.frequency.value=440*2**((m-69)/12)*h;a.gain.setValueAtTime(0,t);a.gain.linearRampToValueAtTime(v*g,t+.006);a.gain.exponentialRampToValueAtTime(.0001,t+1.8/h);o.connect(a).connect(ac.destination);o.start(t);o.stop(t+2)}};
+function music(on){clearTimeout(mt);playing=on;const b=$('#music');b.textContent=on?'Выключить музыку':'Включить музыку';b.setAttribute('aria-pressed',on);if(!on){ac?.suspend();return}
+ ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();let i=0;const step=()=>{const[m,d]=tune[i];ding(m+12);if(d>=1&&i%2===0)ding(m-12,0,.05);i=(i+1)%tune.length;mt=setTimeout(step,d*330+(i?0:1600))};step()}
+let room3d,page,token=0;
+const load=()=>window.openRoom?Promise.resolve():new Promise((ok,no)=>{const s=el('script');s.src='scene.js';s.onload=ok;s.onerror=()=>{s.remove();no()};document.head.append(s)});
+function say(){const m=G.mood,b=$('#next');$('#line').textContent=page<0?m.before:m.text[page];b.hidden=page>=m.text.length-1;b.textContent=page<0?m.button:'Дальше'}
+async function mood(){const my=++token,d=$('#room');page=-1;$('#line').textContent='Открываю окно…';$('#next').hidden=true;d.showModal();
+ try{await load();if(my!==token)return;room3d=window.openRoom($('#stage'),{still:matchMedia('(prefers-reduced-motion:reduce)').matches});room3d.ontap=()=>{if(playing)[84,88,91].forEach((n,i)=>ding(n,i*.09,.08))}}
+ catch(e){if(my!==token)return;d.close();show('Новогоднее настроение',...G.mood.text.map(t=>el('p',t)),el('small','3D-комната не загрузилась. Попробуй ещё раз или открой ссылку в другом браузере.'));return}
+ say()}
+$('#next').onclick=()=>{if(page<0)room3d?.light();page++;say()};
+$('#music').onclick=()=>music(!playing);$('#left').onclick=()=>room3d?.look(-.3);$('#right').onclick=()=>room3d?.look(.3);
+$('#rx').onclick=()=>$('#room').close();
+$('#room').addEventListener('close',()=>{token++;music(false);room3d?.close();room3d=null;$('[data-mood]')?.focus({preventScroll:true})});
 let last;
-const act=e=>{const g=e.target.closest('[role=button]');if(!g)return;last=g.dataset.door?'[data-door]':`[data-i="${g.dataset.i}"]`;g.dataset.door?letter():open(+g.dataset.i)};
+const act=e=>{const g=e.target.closest('[role=button]');if(!g)return;if(g.dataset.mood){last='[data-mood]';mood();return}last=g.dataset.door?'[data-door]':`[data-i="${g.dataset.i}"]`;g.dataset.door?letter():open(+g.dataset.i)};
 $('#house').addEventListener('click',act);
 $('#house').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();act(e)}});
 $('#x').onclick=()=>dlg.close();
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 dlg.addEventListener('close',()=>{clearInterval(timer);if(last)$(last)?.focus({preventScroll:true})});
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!dlg.open)draw()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing)music(false);if(!document.hidden&&!dlg.open)draw()});
 draw();
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
  const c=$('#snow'),x=c.getContext('2d');let W,H;const size=()=>{W=c.width=innerWidth;H=c.height=innerHeight};size();addEventListener('resize',size);
