@@ -4,7 +4,8 @@
 
 - `content.js`: все тексты, имя, подпись и ник в Telegram
 - `index.html`: сам домик
-- `scene.js`: 3D-комната, собирается из `src/scene.js` (`npm install && npm run build`)
+- `media/`: кадры и видео лесного домика
+- `blender/cabin.py`: сцена домика для Blender (`pip install bpy`), `blender/video.sh` собирает из кадров `media/`
 - `print/`: QR и бирки для печати
 - Проверка будущей даты: `index.html?date=2027-06-01` (прогресс хранится отдельно)
 
