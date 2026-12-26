@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#14294f">
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&family=Yeseva+One&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&family=Yeseva+One&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <style>
 :root{color-scheme:light;--ink:#2b1a33;--lamp:#ffd479;--berry:#a92f48}
 :root{--h:100vh;--w:min(100vw,56.25vh)}@supports(height:1svh){:root{--h:100svh;--w:min(100vw,56.25svh)}}
@@ -17,7 +17,7 @@ header{position:relative;z-index:1;text-align:center;padding:max(26px,env(safe-a
 h1,h2{font-family:"Yeseva One",Georgia,serif;font-weight:400;line-height:1.1;margin:0;text-wrap:balance}
 h1{font-size:clamp(32px,9vw,46px)}
 header p{margin:12px auto 0;max-width:38ch;text-wrap:pretty}
-#sky{overflow-x:clip;background:linear-gradient(#10224a,#152a52)}
+#sky{overflow:hidden;overflow-x:clip;background:linear-gradient(#10224a,#152a52)}
 #months{max-width:620px;margin:22px auto 0}#months section{position:relative}
 #months h3{font:400 22px/1 "Yeseva One",Georgia,serif;margin:0;text-align:center;position:relative;top:6px}#months h3::first-letter{text-transform:uppercase}
 #months svg{display:block;width:100%;overflow:visible;font-family:Nunito,system-ui,sans-serif}
@@ -35,9 +35,9 @@ header p{margin:12px auto 0;max-width:38ch;text-wrap:pretty}
 #view{position:absolute;bottom:0;left:50%;width:var(--w);height:calc(var(--w)*16/9);transform:translateX(-50%)}
 #view img,#view video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 #view video{opacity:0;pointer-events:none;transition:opacity .25s}#view #lit{transition-duration:1.6s}
-[data-state=fly] #fly,[data-state=in] #fly,[data-state=in] #dim,[data-state=lit] #fly,[data-state=lit] #dim,[data-state=lit] #lit{opacity:1!important}
+[data-state=fly] #fly,[data-state=in] #fly.ended,[data-state=in] #dim.ready,[data-state=lit] #fly.ended,[data-state=lit] #dim.ready,[data-state=lit] #lit.ready{opacity:1!important}
 #hero::before{content:"";position:absolute;inset:0 0 auto;height:calc(var(--h) - var(--w)*16/9 + 90px);background:linear-gradient(#03234a,#05396b calc(100% - 90px),#05396b calc(100% - 88px),#05396b00 calc(100% - 40px));z-index:1;pointer-events:none}
-[data-state=in] #out,[data-state=lit] #out{visibility:hidden}
+#line{white-space:pre-line;overflow-wrap:anywhere}
 #shade{position:absolute;inset:0 0 auto;height:calc(var(--h) - var(--w)*16/9 + 90px);background:linear-gradient(#1a0b04 calc(100% - 90px),#1a0b0400);z-index:1;opacity:0;transition:opacity .5s;pointer-events:none}#hero:not([data-state=out]) #shade{opacity:1;transition:opacity 1.2s .9s}
 #hero::after{content:"";position:absolute;inset:auto 0 0;height:34%;background:linear-gradient(#0d1a3a00,#0d1a3ae6 72%,#10224a);pointer-events:none;z-index:1}
 #fire{position:absolute;left:36%;top:46%;width:58%;height:30%;border-radius:50%;background:radial-gradient(closest-side,#ff9a3a66,#ff7a1a22 55%,#ff7a1a00);opacity:0;pointer-events:none}
@@ -72,7 +72,7 @@ textarea{font:inherit;width:100%;min-height:84px;padding:12px;border:2px solid #
 <section id="hero" data-state="out">
 <div id="view"><img id="out" src="media/out.jpg" alt="Заснеженный бревенчатый домик в ночном лесу: горит окно, рядом снеговик"><video id="fly" src="media/fly.mp4" muted playsinline preload="auto"></video><video id="dim" src="media/dim.mp4" muted playsinline loop preload="none"></video><video id="lit" src="media/lit.mp4" muted playsinline loop preload="none"></video><i id="fire"></i><button id="tap" aria-label="Заглянуть в окно домика"></button></div>
 <i id="shade"></i><div id="talk"><h1 id="hi">С наступающим!</h1><p id="line" aria-live="polite"></p></div>
-<div id="acts"><button class="main" id="next">Заглянуть в окно</button><div><a class="btn soft" id="down" href="#year">Гирлянда на год</a><button class="soft" id="music" aria-pressed="false">Включить музыку</button><button class="soft" id="leave">На улицу</button></div></div>
+<div id="acts"><button class="main" id="next" aria-live="polite">Заглянуть в окно</button><div><a class="btn soft" id="down" href="#year">Гирлянда на год</a><button class="soft" id="music" aria-pressed="false">Включить музыку</button><button class="soft" id="leave">На улицу</button></div></div>
 </section>
 <div id="sky"><header id="year"><h2 id="hi2"></h2><p id="about"></p><p id="status"></p></header>
 <main id="months"></main><img id="far" src="media/far.jpg" alt="" loading="lazy"></div>
@@ -93,7 +93,7 @@ try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY)))}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const [Y,M,D]=G.start,N=G.windows.length;
 const day=i=>new Date(Y,M-1,D+i*7);
-const ready=i=>i===0||now()>=day(i);
+const ready=i=>now()>=day(i);
 const finale=()=>now()>=new Date(Y,11,31);
 const fmt=d=>d.toLocaleDateString('ru-RU',{day:'numeric',month:'long'});
 const pick=a=>a[Math.floor(Math.random()*a.length)];
@@ -151,24 +151,93 @@ function open(i){
  S.open[i]=1;save();draw();({choice:question,text:question,cookie,ball,game})[G.windows[i].t](i)}
 // музыкальная шкатулка: Jingle Bells (1857), [нота, длительность]
 const tune=[[76,1],[76,1],[76,2],[76,1],[76,1],[76,2],[76,1],[79,1],[72,1.5],[74,.5],[76,4],[77,1],[77,1],[77,1.5],[77,.5],[77,1],[76,1],[76,1],[76,.5],[76,.5],[76,1],[74,1],[74,1],[76,1],[74,2],[79,2],[76,1],[76,1],[76,2],[76,1],[76,1],[76,2],[76,1],[79,1],[72,1.5],[74,.5],[76,4],[77,1],[77,1],[77,1.5],[77,.5],[77,1],[76,1],[76,1],[76,.5],[76,.5],[79,1],[79,1],[77,1],[74,1],[72,4]];
-let ac,mt,playing=false;
-const ding=(m,at=0,v=.12)=>{if(!ac)return;for(const[h,g]of[[1,1],[3,.22],[5.4,.07]]){const o=ac.createOscillator(),a=ac.createGain(),t=ac.currentTime+at;o.frequency.value=440*2**((m-69)/12)*h;a.gain.setValueAtTime(0,t);a.gain.linearRampToValueAtTime(v*g,t+.006);a.gain.exponentialRampToValueAtTime(.0001,t+1.8/h);o.connect(a).connect(ac.destination);o.start(t);o.stop(t+2)}};
-function music(on){clearTimeout(mt);playing=on;const b=$('#music');b.textContent=on?'Выключить музыку':'Включить музыку';b.setAttribute('aria-pressed',on);if(!on){ac?.suspend();return}
- ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();let i=0;const step=()=>{const[m,d]=tune[i];ding(m+12);if(d>=1&&i%2===0)ding(m-12,0,.05);i=(i+1)%tune.length;mt=setTimeout(step,d*330+(i?0:1600))};step()}
-const hero=$('#hero'),next=$('#next'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;let page=-1,run=0;
-const state=v=>{hero.dataset.state=v;const m=G.mood,inn=v==='in'||v==='lit',end=page>=m.text.length-1;
- $('#line').textContent=v==='out'?m.outside:v==='in'?m.before:v==='lit'?m.text[page]:'';
- next.textContent=v==='out'?'Заглянуть в окно':v==='in'?m.button:'Дальше';next.hidden=v==='lit'&&end;
- $('#leave').hidden=!inn;$('#down').hidden=inn&&!(v==='lit'&&end);$('#music').hidden=v==='fly'};
+let ac,mt,volume,suspendTimer,playing=false;
+const ding=(m,at=0,v=.12)=>{if(!volume)return;for(const[h,g]of[[1,1],[3,.22],[5.4,.07]]){const o=ac.createOscillator(),a=ac.createGain(),t=ac.currentTime+at;o.frequency.value=440*2**((m-69)/12)*h;a.gain.setValueAtTime(0,t);a.gain.linearRampToValueAtTime(v*g,t+.006);a.gain.exponentialRampToValueAtTime(.0001,t+1.8/h);o.connect(a).connect(volume);o.start(t);o.stop(t+2)}};
+function music(on){
+ if(on===playing)return;
+ clearTimeout(mt);clearTimeout(suspendTimer);playing=on;
+ const b=$('#music');b.textContent=on?'Выключить музыку':'Включить музыку';b.setAttribute('aria-pressed',on);
+ if(!on){
+  const fading=volume,t=ac.currentTime;
+  volume=null;
+  // При быстром повторном включении старые ноты остаются на своём канале.
+  const level=fading.gain.value;
+  fading.gain.cancelScheduledValues(t);
+  fading.gain.setValueAtTime(level,t);
+  fading.gain.linearRampToValueAtTime(0,t+.65);
+  setTimeout(()=>fading.disconnect(),750);
+  suspendTimer=setTimeout(()=>ac.suspend(),750);
+  return
+ }
+ ac=ac||new(window.AudioContext||window.webkitAudioContext)();
+ ac.resume();
+ volume=ac.createGain();volume.gain.value=0;volume.connect(ac.destination);
+ const t=ac.currentTime;
+ volume.gain.setValueAtTime(0,t);
+ volume.gain.linearRampToValueAtTime(1,t+1.25);
+ let i=0;
+ const step=()=>{const[m,d]=tune[i];ding(m+12);if(d>=1&&i%2===0)ding(m-12,0,.05);i=(i+1)%tune.length;mt=setTimeout(step,d*330+(i?0:1600))};
+ step()
+}
+const hero=$('#hero'),next=$('#next'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const fly=$('#fly'),dim=$('#dim'),lit=$('#lit');
+let page=-1,run=0,timeout;
+const state=v=>{
+ hero.dataset.state=v;
+ const m=G.mood,inn=v==='in'||v==='lit',end=page===m.text.length-1;
+ const signature=end&&G.from?.trim()?'\n'+G.from.trim():'';
+ $('#line').textContent=v==='out'?m.outside:v==='in'?m.before:v==='lit'?m.text[page]+signature:'';
+ next.textContent=v==='out'?'Заглянуть в окно':v==='loading'?'Загружаю… Войти без пролёта':v==='in'?m.button:'Дальше';
+ next.hidden=v==='lit'&&end;
+ $('#leave').hidden=!inn;$('#down').hidden=inn&&!(v==='lit'&&end);$('#music').hidden=v==='fly'
+};
+// На iPhone воспроизведение может быть запрещено, но первый кадр доступен.
+for(const v of [dim,lit]){
+ v.onloadeddata=()=>v.classList.add('ready');
+ v.onemptied=()=>v.classList.remove('ready');
+}
 const play=v=>v.play().catch(()=>{});
-// без видео (экономия заряда, старый браузер) просто переходим к следующему кадру
-function enter(){const my=++run,f=$('#fly');for(const v of['#dim','#lit'])if($(v).preload!=='auto'){$(v).preload='auto';$(v).load()}page=-1;const done=()=>{if(my!==run||hero.dataset.state!=='fly')return;play($('#dim'));state('in')};
- if(still){f.currentTime=f.duration||9;state('fly');done();return}
- f.currentTime=0;f.onended=done;play(f);play($('#dim'));play($('#lit'));state('fly');
- let seen=-1;const watch=()=>{if(my!==run||hero.dataset.state!=='fly')return;if(f.currentTime===seen)done();else{seen=f.currentTime;setTimeout(watch,1500)}};setTimeout(watch,2500)}
-function leave(){run++;page=-1;music(false);for(const v of['fly','dim','lit'])$('#'+v).pause();state('out')}
+function inside(){
+ clearTimeout(timeout);
+ fly.onplaying=fly.onwaiting=fly.onended=fly.onerror=null;
+ fly.classList.toggle('ended',fly.ended);
+ fly.pause();
+ state('in');
+ play(dim)
+}
+function enter(){
+ const my=++run;
+ page=-1;
+ fly.classList.remove('ended');
+ for(const v of [dim,lit]){
+  if(v.preload!=='auto'||v.error){v.preload='auto';v.load()}
+ }
+ if(still)return inside();
+ if(fly.error)fly.load();
+ fly.currentTime=0;
+ const finish=()=>{if(my===run&&['loading','fly'].includes(hero.dataset.state))inside()};
+ // Короткие возобновления потока не должны продлевать ожидание бесконечно.
+ const deadline=performance.now()+15000;
+ const limit=ms=>{
+  clearTimeout(timeout);
+  timeout=setTimeout(finish,Math.min(ms,deadline-performance.now()))
+ };
+ const wait=()=>{state('loading');limit(5000)};
+ fly.onwaiting=wait;
+ fly.onended=fly.onerror=finish;
+ fly.onplaying=()=>{
+  state('fly');limit((fly.duration||11)*1000+2000)
+ };
+ wait();
+ fly.play().catch(finish)
+}
+function leave(){
+ run++;page=-1;music(false);
+ for(const v of [fly,dim,lit])v.pause();
+ state('out')
+}
 $('#tap').onclick=enter;$('#leave').onclick=leave;$('#music').onclick=()=>music(!playing);
-next.onclick=()=>{const v=hero.dataset.state;if(v==='out')return enter();page++;if(v==='in'){play($('#lit'));if(playing)[84,88,91].forEach((n,i)=>ding(n,i*.1,.08))}state('lit')};
+next.onclick=()=>{const v=hero.dataset.state;if(v==='out')return enter();if(v==='loading')return inside();if(v==='fly')return;page++;if(v==='in'){play(lit);if(playing)[84,88,91].forEach((n,i)=>ding(n,i*.1,.08))}state('lit')};
 state('out');
 let last;
 const act=e=>{const g=e.target.closest('[role=button]');if(!g)return;const i=+g.dataset.i;last=`[data-i="${i}"]`;i===star?letter():open(i)};
