@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<title>Лесной домик</title>
+<meta name="claude:search" content="Новогодняя открытка: заснеженный лесной домик, в окно которого можно заглянуть, комната с камином и ёлкой и гирлянда, где каждую пятницу года загорается новый огонёк с вопросом, предсказанием или игрой. Похоже на адвент-календарь.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#14294f">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700&family=Yeseva+One&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#2b1a33;--lamp:#ffd479;--berry:#a92f48}
+:root{--h:100vh;--w:min(100vw,56.25vh)}@supports(height:1svh){:root{--h:100svh;--w:min(100vw,56.25svh)}}
+*{box-sizing:border-box;min-width:0}
+html{background:#10224a;scroll-behavior:smooth}
+body{margin:0;min-height:100vh;color:#fff;font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;background:#10224a}
+header{position:relative;z-index:1;text-align:center;padding:max(26px,env(safe-area-inset-top)) 20px 0}
+h1,h2{font-family:"Yeseva One",Georgia,serif;font-weight:400;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,9vw,46px)}
+header p{margin:12px auto 0;max-width:38ch;text-wrap:pretty}
+#sky{overflow-x:clip;background:linear-gradient(#10224a,#152a52)}
+#months{max-width:620px;margin:22px auto 0}#months section{position:relative}
+#months h3{font:400 22px/1 "Yeseva One",Georgia,serif;margin:0;text-align:center;position:relative;top:6px}#months h3::first-letter{text-transform:uppercase}
+#months svg{display:block;width:100%;overflow:visible;font-family:Nunito,system-ui,sans-serif}
+#months [role=button]{cursor:pointer;outline:none}#months [role=button]:focus-visible .frame{stroke:#fff;stroke-width:5}
+#months .glow{pointer-events:none}.new .glow{animation:g 2.2s ease-in-out infinite}@keyframes g{50%{opacity:.3}}
+#status{font-weight:700;min-height:1.5em}
+#far{display:block;width:100%;height:min(150vw,760px);object-fit:cover;object-position:50% 100%;margin-top:-40px;-webkit-mask:linear-gradient(#0000,#000 38%);mask:linear-gradient(#0000,#000 38%)}
+.old{display:none}.old[open]{display:block;position:fixed;z-index:9;inset:0;margin:auto;height:fit-content;height:-webkit-fit-content}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+#dlg{border:0;padding:0;width:min(100% - 32px,460px);max-height:none;overflow:visible;background:none;color:var(--ink);perspective:1100px}
+.card{max-height:86vh;overflow:auto;border-radius:20px;background:#ffe2a0;box-shadow:0 20px 60px #0a1430aa;border:5px solid #fff3d6}
+.leaf{position:absolute;inset:0;pointer-events:none;border-radius:20px;border:5px solid #fff3d6;transform-origin:0 50%;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-50 -50 100 100'%3E%3Cpath d='M0-34 9-12 33-10 15 6 21 30 0 17-21 30-15 6-33-10-9-12z' fill='%23ffd479'/%3E%3C/svg%3E") 50% 50%/110px no-repeat #a92f48;animation:ol 1.2s .2s cubic-bezier(.5,0,.2,1) both}
+@keyframes ol{75%{opacity:1}to{transform:rotateY(-125deg);opacity:0;visibility:hidden}}
+#hero{position:relative;height:var(--h);min-height:560px;overflow:hidden;background:#1b335f}
+#view{position:absolute;bottom:0;left:50%;width:var(--w);height:calc(var(--w)*16/9);transform:translateX(-50%)}
+#view img,#view video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#view video{opacity:0;pointer-events:none;transition:opacity .25s}#view #lit{transition-duration:1.6s}
+[data-state=fly] #fly,[data-state=in] #fly,[data-state=in] #dim,[data-state=lit] #fly,[data-state=lit] #dim,[data-state=lit] #lit{opacity:1!important}
+#hero::before{content:"";position:absolute;inset:0 0 auto;height:calc(var(--h) - var(--w)*16/9 + 90px);background:linear-gradient(#03234a,#05396b calc(100% - 90px),#05396b calc(100% - 88px),#05396b00 calc(100% - 40px));z-index:1;pointer-events:none}
+[data-state=in] #out,[data-state=lit] #out{visibility:hidden}
+#shade{position:absolute;inset:0 0 auto;height:calc(var(--h) - var(--w)*16/9 + 90px);background:linear-gradient(#1a0b04 calc(100% - 90px),#1a0b0400);z-index:1;opacity:0;transition:opacity .5s;pointer-events:none}#hero:not([data-state=out]) #shade{opacity:1;transition:opacity 1.2s .9s}
+#hero::after{content:"";position:absolute;inset:auto 0 0;height:28%;background:linear-gradient(#0d1a3a00,#0d1a3acc 72%,#10224a);pointer-events:none;z-index:1}
+#fire{position:absolute;left:36%;top:46%;width:58%;height:30%;border-radius:50%;background:radial-gradient(closest-side,#ff9a3a66,#ff7a1a22 55%,#ff7a1a00);opacity:0;pointer-events:none}
+[data-state=in] #fire,[data-state=lit] #fire{animation:fl 1.7s ease-in-out infinite alternate}@keyframes fl{0%{opacity:.55}22%{opacity:.8}41%{opacity:.5}63%{opacity:.95}80%{opacity:.65}100%{opacity:.85}}
+#tap{position:absolute;left:4%;top:26%;width:92%;height:50%;min-height:0;background:none;border-radius:24px}#hero:not([data-state=out]) #tap{display:none}
+#talk{position:absolute;z-index:3;left:0;right:0;top:0;padding:max(24px,env(safe-area-inset-top)) 22px 40px;text-align:center;pointer-events:none;transition:opacity .4s}
+#talk p{margin:10px auto 0;max-width:30ch;font-size:19px;line-height:1.42;text-wrap:balance;text-shadow:0 1px 10px #0009}
+#hero:not([data-state=out]) h1{position:absolute;clip-path:inset(50%);height:1px;overflow:hidden}
+#hero:not([data-state=out]) #talk{background:linear-gradient(#140802e6 55%,#14080200)}
+[data-state=fly] #talk,[data-state=fly] #acts{opacity:0;visibility:hidden}
+#acts{position:absolute;z-index:3;left:0;right:0;bottom:0;padding:0 20px max(22px,env(safe-area-inset-bottom));display:grid;gap:10px;justify-items:center;transition:opacity .4s}
+#acts>.main{width:min(100%,360px)}#acts>div{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}#acts>div>*{font-size:15px;padding:13px 13px}
+.soft,a.soft{background:#0d1a3a99;color:#fff}#acts [hidden]{display:none}
+#acts :focus-visible,#tap:focus-visible{outline-color:#fff}
+header{padding-top:44px}header h2{padding:0;font-size:34px}
+@media(min-aspect-ratio:7/10){#hero{background:linear-gradient(#05396b,#1d3866 60%,#10224a)}#hero::before{display:none}#shade{height:100%!important;background:#1a0b04!important;z-index:-1!important}#hero{z-index:0}#acts,#talk{z-index:3}#view img,#view video{-webkit-mask:linear-gradient(90deg,#0000,#000 9%,#000 91%,#0000);mask:linear-gradient(90deg,#0000,#000 9%,#000 91%,#0000)}#hero:not([data-state=out]) #talk{background:none}#talk{left:50%;right:auto;width:var(--w);transform:translateX(-50%)}#talk p{text-shadow:0 1px 6px #000,0 0 18px #000}}
+.in{padding:26px 24px 24px;display:grid;gap:14px}
+.in p{margin:0}.in small{font-size:14px}h2{font-size:28px;padding-right:44px}
+button,.btn{font:700 17px/1.25 Nunito,system-ui,sans-serif;min-height:48px;padding:11px 18px;border:0;border-radius:12px;background:#fff;color:var(--ink);text-align:left;cursor:pointer;text-decoration:none}
+button:focus-visible,.btn:focus-visible,textarea:focus-visible{outline:3px solid var(--berry);outline-offset:2px}
+.main{background:var(--berry);color:#fff;text-align:center}
+#x{position:absolute;right:12px;top:14px;width:44px;height:44px;min-height:0;padding:0;background:none}
+#x svg{display:block;margin:auto}
+textarea{font:inherit;width:100%;min-height:84px;padding:12px;border:2px solid #d79b45;border-radius:12px;background:#fff;color:var(--ink);resize:vertical}
+.ans{background:#fff;border-radius:12px;padding:12px 16px;overflow-wrap:anywhere;white-space:pre-line}
+.row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.row button{background:none;padding:4px}
+.ball{justify-self:center;width:200px;height:200px;border-radius:50%;padding:36px;text-align:center;color:#fff;background:radial-gradient(circle at 35% 28%,#5577a8,#1b2f5c 60%)}
+.field{position:relative;height:250px;border-radius:12px;background:#1d3a68;overflow:hidden;touch-action:manipulation}
+.field button{position:absolute;width:60px;height:60px;padding:8px;background:none}
+@media(prefers-reduced-motion:reduce){.new .glow,.leaf{animation:none!important}.leaf{display:none}#fire{animation:none!important}html{scroll-behavior:auto!important}#snow{display:none}}
+</style></head><body>
+<section id="hero" data-state="out">
+<div id="view"><img id="out" src="media/out.jpg" alt="Заснеженный бревенчатый домик в ночном лесу: горит окно, рядом снеговик"><video id="fly" src="media/fly.mp4" muted playsinline preload="auto"></video><video id="dim" src="media/dim.mp4" muted playsinline loop preload="none"></video><video id="lit" src="media/lit.mp4" muted playsinline loop preload="none"></video><i id="fire"></i><button id="tap" aria-label="Заглянуть в окно домика"></button></div>
+<i id="shade"></i><div id="talk"><h1 id="hi">С наступающим!</h1><p id="line" aria-live="polite"></p></div>
+<div id="acts"><button class="main" id="next">Заглянуть в окно</button><div><a class="btn soft" id="down" href="#year">Гирлянда на год</a><button class="soft" id="music" aria-pressed="false">Включить музыку</button><button class="soft" id="leave">На улицу</button></div></div>
+</section>
+<div id="sky"><header id="year"><h2 id="hi2"></h2><p id="about"></p><p id="status"></p></header>
+<main id="months"></main><img id="far" src="media/far.jpg" alt="" loading="lazy"></div>
+<canvas id="snow" aria-hidden="true"></canvas>
+<dialog id="dlg" aria-labelledby="dt"><div class="card"><div class="in" id="box"></div></div><button id="x" aria-label="Закрыть"><svg width="20" height="20" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M3 3 17 17M17 3 3 17"/></svg></button></dialog>
+<noscript>Чтобы зажечь огоньки, нужен JavaScript.</noscript>
+<script src="content.js"></script>
+<script>{
+// iOS до 15.4 не знает <dialog>
+for(const d of document.querySelectorAll('dialog'))if(!d.showModal){d.classList.add('old');d.showModal=()=>{d.setAttribute('open','');d.open=true};d.close=()=>{d.removeAttribute('open');d.open=false;d.dispatchEvent(new Event('close'))};d.open=false}
+const G=window.GIFT,$=s=>document.querySelector(s),box=$('#box'),dlg=$('#dlg');
+// ?date=2027-06-01 показывает дом таким, каким он будет в этот день
+const fake=/^(\d{4})-(\d\d)-(\d\d)$/.exec(new URLSearchParams(location.search).get('date')||'');
+const now=()=>fake?new Date(+fake[1],fake[2]-1,+fake[3],12):new Date();
+const KEY=fake?'domik-preview':'domik';
+let S={open:{},ans:{}};
+try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY)))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const [Y,M,D]=G.start,N=G.windows.length;
+const day=i=>new Date(Y,M-1,D+i*7);
+const ready=i=>i===0||now()>=day(i);
+const finale=()=>now()>=new Date(Y,11,31);
+const fmt=d=>d.toLocaleDateString('ru-RU',{day:'numeric',month:'long'});
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e};
+const btn=(text,cls,fn)=>{const b=el('button',text,cls);b.type='button';b.onclick=fn;return b};
+
+const star=-1,cols=['#ffc552','#ff5d4d','#5cb8ff','#66d487','#ff9ad0'];
+const bulb=(x,y,i,o,r,label,name)=>{const c=cols[(i+5)%5],n=r&&!o;
+ return `<g role="button" tabindex="0" data-i="${i}" class="${n?'new':''}" transform="translate(${x} ${y})" aria-label="${name}"><rect x="-33" y="-12" width="66" height="96" fill="transparent"/>
+ ${r?`<circle class="glow" cy="29" r="${n?46:36}" fill="url(#g${(i+5)%5})"/>`:''}
+ ${i===star?`<path d="M0-4V8" stroke="#0a142b" stroke-width="2"/><path class="frame" d="M0 5l8 16 18 3-13 12 3 18-16-9-16 9 3-18-13-12 18-3z" fill="${r?'#ffd479':'#2b3d63'}" stroke="${r?'#fff3d6':'#4d6391'}" stroke-width="2" stroke-linejoin="round"/>`
+ :`<path d="M-6-5H6V9H-6z" fill="#17233f"/><path d="M-6-1H6M-6 4H6" stroke="#32456e" stroke-width="1.5"/><path class="frame" d="M-6 9C-20 18-20 34-11 44-6 50-2 54 0 56 2 54 6 50 11 44 20 34 20 18 6 9z" fill="${r?c:'#2b3d63'}" stroke="${r?'#fff8e6':'#4d6391'}" stroke-width="${n?2.5:1.5}"/>${r?`<path d="M0 20q-7 9-1 22 8-11 1-22" fill="#fffbe8"/>`:''}<path d="M-9 20q-4 8 0 16" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" opacity="${r?.85:.25}"/>`}
+ <text y="78" text-anchor="middle" fill="${r?'#fff':'#b3c3e2'}" font-size="15" font-weight="${n?700:400}">${label}</text></g>`};
+const defs=`<defs>${cols.map((c,k)=>`<radialGradient id="g${k}"><stop stop-color="${c}" stop-opacity=".75"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient>`).join('')}</defs>`;
+const waiting=()=>[...G.windows.keys()].filter(i=>ready(i)&&!S.open[i]);
+function draw(){
+ const f=finale(),near=waiting(),by=[];
+ G.windows.forEach((_,i)=>{const d=day(i),k=d.getFullYear()*12+d.getMonth();(by.find(m=>m.k===k)||(by.push({k,d,a:[]}),by[by.length-1])).a.push(i)});
+ $('#months').innerHTML=by.map((m,q)=>{const items=q===by.length-1?[...m.a,star]:m.a,n=items.length,y=x=>16+30*(1-((x-190)/190)**2);
+  return `<section><h3>${m.d.toLocaleDateString('ru-RU',{month:'long'})}</h3><svg viewBox="0 0 380 134" role="group">${q?'':defs}<path d="M-400 16Q-200 46 0 16 190 76 380 16 580 46 780 16" fill="none" stroke="#0a142b" stroke-width="3.5"/>${items.map((i,j)=>{const x=190+(j-(n-1)/2)*(n>4?70:84),o=i===star?S.open.end:S.open[i],r=i===star?f:ready(i),d=i===star?new Date(Y,11,31):day(i);return bulb(x,y(x)+4,i,o,r,d.getDate(),`${fmt(d)}: ${o?'открыто':r?'можно открыть':'ещё не горит'}`)}).join('')}</svg></section>`}).join('');
+ const nx=[...G.windows.keys()].find(i=>!ready(i));
+ $('#hi').textContent='С наступающим, '+G.name+'!';$('#hi2').textContent=G.year.title;$('#about').textContent=G.year.text;
+ $('#status').textContent=f&&!S.open.end?'Загорелась звезда. Нажми на неё.':near.length?(near.length===1?`Горит огонёк за ${fmt(day(near[0]))}. Нажми на него.`:`Тебя ждут огоньки: ${near.length}.`):nx!=null?`Следующий загорится ${fmt(day(nx))}.`:'Вся гирлянда горит.';
+}
+function show(title,...kids){const h=el('h2',title);h.id='dt';box.replaceChildren(h,...kids);if(!dlg.open){document.querySelectorAll('.leaf').forEach(e=>e.remove());dlg.append(el('i',null,'leaf'));dlg.showModal()}$('.card').scrollTop=0}
+function send(text){
+ if(G.telegram){const a=el('a','Отправить в Telegram','btn main');a.href=`https://t.me/${encodeURIComponent(G.telegram)}?text=${encodeURIComponent(text)}`;a.target='_blank';a.rel='noopener';return a}
+ const b=btn(navigator.share?'Поделиться ответом':'Скопировать ответ','main',async()=>{
+  if(navigator.share){try{await navigator.share({text});return}catch(e){if(e.name==='AbortError')return}}
+  try{await navigator.clipboard.writeText(text);b.textContent='Скопировано'}catch(e){b.textContent='Не вышло. Выдели текст и скопируй сам'}});
+ return b}
+function letter(){if(!finale()){show('Звезда ждёт праздника',el('p','Она загорится 31 декабря, последней.'),btn('Хорошо, подожду','main',()=>dlg.close()));return}
+ S.open.end=1;save();draw();show(G.finale.title,...G.finale.text.map(t=>el('p',t)),...(G.from?[el('p',G.from)]:[]),btn('Закрыть','main',()=>dlg.close()))}
+function question(i){const w=G.windows[i],a=S.ans[i];
+ const set=v=>{S.ans[i]=v;save();question(i)};
+ if(a!=null){show(w.q,el('p',a,'ans'),el('p',w.after),...(w.me?[el('p','А вот мой ответ:'),el('p',w.me,'ans')]:[]),send(`${fmt(day(i))}. ${w.q}\n${a}`),btn('Ответить иначе','',()=>{delete S.ans[i];save();question(i)}),el('small','Ответ хранится только в этом телефоне, пока ты сама его не отправишь.'));return}
+ const t=el('textarea');t.id='answer';t.maxLength=600;t.setAttribute('aria-label','Твой ответ');t.placeholder=w.a?'Или свой вариант':'Твой ответ';
+ show(w.q,...(w.a||[]).map(o=>btn(o,'',()=>set(o))),t,btn('Готово','main',()=>t.value.trim()?set(t.value.trim()):t.focus()))}
+const cookieSvg='<svg viewBox="0 0 90 70" width="100%" aria-hidden="true"><path d="M6 48Q4 10 45 8T84 48Q82 64 62 60 50 56 45 42 40 56 28 60 8 64 6 48z" fill="#d98c3c"/><path d="M12 42Q14 16 45 14 28 22 22 46z" fill="#f0b266"/></svg>';
+function cookie(i){const w=G.windows[i],a=S.ans[i];
+ if(a!=null){show('Предсказание',el('p',a,'ans'),send('Моё предсказание: '+a));return}
+ const r=el('div',null,'row');for(let k=1;k<4;k++){const b=btn('','',()=>{S.ans[i]=pick(G.cookies);save();cookie(i)});b.innerHTML=cookieSvg;b.setAttribute('aria-label','Печенье '+k);r.append(b)}
+ show(w.q,r)}
+function ball(i){const b=btn('Нажми','ball',()=>{b.textContent=pick(G.ball)});b.setAttribute('aria-live','polite');show(G.windows[i].q,b,el('p','Спрашивать можно сколько угодно.'))}
+let timer;
+function game(i){clearInterval(timer);const f=el('div',null,'field'),p=el('p',S.ans[i]?`Твой рекорд: ${S.ans[i]}`:'Снежинка прыгает после каждого касания.');
+ const go=btn('Начать','main',()=>{let n=0,t=15;go.hidden=true;const label=()=>p.textContent=`Поймано: ${n}. Осталось: ${t} с`;label();
+  const s=btn('','',()=>{n++;move();label()});s.setAttribute('aria-label','Снежинка');
+  s.innerHTML='<svg viewBox="-12 -12 24 24" width="44" height="44" stroke="#fff" stroke-width="2" stroke-linecap="round"><path id="r" d="M0 0V-10M-3-9 0-6 3-9"/>'+[60,120,180,240,300].map(d=>`<use href="#r" transform="rotate(${d})"/>`).join('')+'</svg>';
+  const move=()=>{s.style.left=Math.random()*(f.clientWidth-60)+'px';s.style.top=Math.random()*190+'px'};f.append(s);move();
+  timer=setInterval(()=>{t--;label();if(t<=0){clearInterval(timer);s.remove();const best=Math.max(n,S.ans[i]||0);S.ans[i]=best;save();p.textContent=`Поймано: ${n}. Рекорд: ${best}`;go.textContent='Ещё раз';go.hidden=false;box.querySelector('.main.btn')?.remove();const sh=send(`Мой рекорд по снежинкам: ${best}. Побьёшь?`);sh.classList.add('btn');go.after(sh)}},1000)});
+ show(G.windows[i].q,f,p,go)}
+function open(i){
+ if(!ready(i)){show('Ещё не горит',el('p',`Этот огонёк загорится ${fmt(day(i))}.`),btn('Хорошо, подожду','main',()=>dlg.close()));return}
+ S.open[i]=1;save();draw();({choice:question,text:question,cookie,ball,game})[G.windows[i].t](i)}
+// музыкальная шкатулка: Jingle Bells (1857), [нота, длительность]
+const tune=[[76,1],[76,1],[76,2],[76,1],[76,1],[76,2],[76,1],[79,1],[72,1.5],[74,.5],[76,4],[77,1],[77,1],[77,1.5],[77,.5],[77,1],[76,1],[76,1],[76,.5],[76,.5],[76,1],[74,1],[74,1],[76,1],[74,2],[79,2],[76,1],[76,1],[76,2],[76,1],[76,1],[76,2],[76,1],[79,1],[72,1.5],[74,.5],[76,4],[77,1],[77,1],[77,1.5],[77,.5],[77,1],[76,1],[76,1],[76,.5],[76,.5],[79,1],[79,1],[77,1],[74,1],[72,4]];
+let ac,mt,playing=false;
+const ding=(m,at=0,v=.12)=>{if(!ac)return;for(const[h,g]of[[1,1],[3,.22],[5.4,.07]]){const o=ac.createOscillator(),a=ac.createGain(),t=ac.currentTime+at;o.frequency.value=440*2**((m-69)/12)*h;a.gain.setValueAtTime(0,t);a.gain.linearRampToValueAtTime(v*g,t+.006);a.gain.exponentialRampToValueAtTime(.0001,t+1.8/h);o.connect(a).connect(ac.destination);o.start(t);o.stop(t+2)}};
+function music(on){clearTimeout(mt);playing=on;const b=$('#music');b.textContent=on?'Выключить музыку':'Включить музыку';b.setAttribute('aria-pressed',on);if(!on){ac?.suspend();return}
+ ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();let i=0;const step=()=>{const[m,d]=tune[i];ding(m+12);if(d>=1&&i%2===0)ding(m-12,0,.05);i=(i+1)%tune.length;mt=setTimeout(step,d*330+(i?0:1600))};step()}
+const hero=$('#hero'),next=$('#next'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;let page=-1,run=0;
+const state=v=>{hero.dataset.state=v;const m=G.mood,inn=v==='in'||v==='lit',end=page>=m.text.length-1;
+ $('#line').textContent=v==='out'?m.outside:v==='in'?m.before:v==='lit'?m.text[page]:'';
+ next.textContent=v==='out'?'Заглянуть в окно':v==='in'?m.button:'Дальше';next.hidden=v==='lit'&&end;
+ $('#leave').hidden=!inn;$('#down').hidden=inn&&!(v==='lit'&&end);$('#music').hidden=v==='fly'};
+const play=v=>v.play().catch(()=>{});
+// без видео (экономия заряда, старый браузер) просто переходим к следующему кадру
+function enter(){const my=++run,f=$('#fly');for(const v of['#dim','#lit'])if($(v).preload!=='auto'){$(v).preload='auto';$(v).load()}page=-1;const done=()=>{if(my!==run||hero.dataset.state!=='fly')return;play($('#dim'));state('in')};
+ if(still){f.currentTime=f.duration||9;state('fly');done();return}
+ f.currentTime=0;f.onended=done;play(f);play($('#dim'));play($('#lit'));state('fly');
+ let seen=-1;const watch=()=>{if(my!==run||hero.dataset.state!=='fly')return;if(f.currentTime===seen)done();else{seen=f.currentTime;setTimeout(watch,1500)}};setTimeout(watch,2500)}
+function leave(){run++;page=-1;music(false);for(const v of['fly','dim','lit'])$('#'+v).pause();state('out')}
+$('#tap').onclick=enter;$('#leave').onclick=leave;$('#music').onclick=()=>music(!playing);
+next.onclick=()=>{const v=hero.dataset.state;if(v==='out')return enter();page++;if(v==='in'){play($('#lit'));if(playing)[84,88,91].forEach((n,i)=>ding(n,i*.1,.08))}state('lit')};
+state('out');
+let last;
+const act=e=>{const g=e.target.closest('[role=button]');if(!g)return;const i=+g.dataset.i;last=`[data-i="${i}"]`;i===star?letter():open(i)};
+$('#months').addEventListener('click',act);
+$('#months').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();act(e)}});
+// сразу к тому огоньку, который её ждёт
+$('#down').onclick=e=>{const i=waiting()[0];if(i>4){e.preventDefault();$(`[data-i="${i}"]`).scrollIntoView({block:'center',behavior:still?'auto':'smooth'})}};
+$('#x').onclick=()=>dlg.close();
+dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+dlg.addEventListener('close',()=>{clearInterval(timer);if(last)$(last)?.focus({preventScroll:true})});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing)music(false);if(!document.hidden&&!dlg.open)draw()});
+draw();
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
+ const c=$('#snow'),x=c.getContext('2d'),vw=$('#view');let show=1;const puffs=Array.from({length:16},(_,i)=>i/16);let W,H;const size=()=>{W=c.width=innerWidth;H=c.height=innerHeight};size();addEventListener('resize',size);
+ const fl=Array.from({length:110},()=>({x:Math.random(),y:Math.random(),r:1+Math.random()*2.2,p:Math.random()*6}));let t0=0;
+ const step=t=>{const d=Math.min(50,t-t0)/1000;t0=t;x.clearRect(0,0,W,H);
+  const st=hero.dataset.state,b=vw.getBoundingClientRect(),inside=st!=='out'&&b.bottom>H*.4;show+=((inside?0:1)-show)*Math.min(1,d*3);if(show<.01){requestAnimationFrame(step);return}
+  if(b.bottom>0&&st==='out')puffs.forEach((p,i)=>{const u=(p+t/9000)%1,w=b.width,X=b.left+w*(.6416+Math.sin(t/2600+u*4)*.02*u+u*.16),Y=b.top+b.height*(.262-u*.2),R=w*(.02+u*.1),a=.62*Math.min(1,u*8)*(1-u)*show;const g=x.createRadialGradient(X,Y,0,X,Y,R);g.addColorStop(0,`rgba(214,224,242,${a})`);g.addColorStop(1,'rgba(214,224,242,0)');x.fillStyle=g;x.fillRect(X-R,Y-R,R*2,R*2)});
+  x.globalAlpha=show;x.fillStyle='#ffffffcc';x.beginPath();for(const f of fl){f.y+=d*f.r*.022;if(f.y>1.02)f.y=-.02;const X=f.x*W+Math.sin(t/1800+f.p)*14;x.moveTo(X+f.r,f.y*H);x.arc(X,f.y*H,f.r,0,7)}x.fill();x.globalAlpha=1;requestAnimationFrame(step)};requestAnimationFrame(step)}
+}</script></body></html>
