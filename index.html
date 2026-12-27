@@ -78,8 +78,6 @@ textarea{font:inherit;width:100%;min-height:84px;padding:12px;border:2px solid #
 .present{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:linear-gradient(#ffebae,#ffce72);color:#542238;box-shadow:0 2px 0 #c38346,0 0 20px #ffc45429}
 .present svg{width:26px;height:26px;flex-shrink:0}
 #present{width:min(100%,360px)}
-#yearGift{background:none;color:var(--lamp);box-shadow:none;margin:4px auto 0}
-#yearGift svg{background:#ffdf98;padding:4px;border-radius:50%}
 #dlg.gifting{width:min(100% - 24px,376px)}
 .gifting .card{background:#ffdf98;border-color:#ffeab3;max-height:92vh;max-height:92svh;overscroll-behavior:contain}
 .gifting .in{padding:10px 14px 14px;gap:10px}
@@ -99,9 +97,9 @@ textarea{font:inherit;width:100%;min-height:84px;padding:12px;border:2px solid #
 <section id="hero" data-state="out">
 <div id="view"><img id="out" src="media/out.jpg" alt="Заснеженный бревенчатый домик в ночном лесу: горит окно, рядом снеговик"><video id="fly" src="media/fly.mp4" muted playsinline preload="auto"></video><video id="dim" src="media/dim.mp4" muted playsinline loop preload="none"></video><video id="lit" src="media/lit.mp4" muted playsinline loop preload="none"></video><i id="fire"></i><button id="tap" aria-label="Заглянуть в окно домика"></button></div>
 <i id="shade"></i><div id="talk"><h1 id="hi">С наступающим!</h1><p id="line" aria-live="polite"></p></div>
-<div id="acts"><button class="main" id="next" aria-live="polite">Заглянуть в окно</button><button id="present" class="present" aria-haspopup="dialog"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 13H28V29H4Z" fill="#a92740"/><path d="M2 9H30V16H2Z" fill="#db4550"/><path d="M16 10C-2 10 8 -6 16 10C24 -6 34 10 16 10" fill="none" stroke="#ad203a" stroke-width="3"/><path d="M14 9H18V29H14Z" fill="#fff5c3"/></svg><span>Открыть подарок</span></button><div><a class="btn soft" id="down" href="#year">Гирлянда</a><button class="soft" id="music" aria-pressed="false">Включить музыку</button><button class="soft" id="leave">На улицу</button></div></div>
+<div id="acts"><button class="main" id="next" aria-live="polite">Заглянуть в окно</button><button id="present" hidden class="present" aria-haspopup="dialog"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 13H28V29H4Z" fill="#a92740"/><path d="M2 9H30V16H2Z" fill="#db4550"/><path d="M16 10C-2 10 8 -6 16 10C24 -6 34 10 16 10" fill="none" stroke="#ad203a" stroke-width="3"/><path d="M14 9H18V29H14Z" fill="#fff5c3"/></svg><span>Открыть подарок</span></button><div><a class="btn soft" id="down" href="#year">Гирлянда</a><button class="soft" id="music" aria-pressed="false">Включить музыку</button><button class="soft" id="leave">На улицу</button></div></div>
 </section>
-<div id="sky"><header id="year"><h2 id="hi2"></h2><p id="about"></p><button class="main" id="today" hidden></button><p id="status"></p><button id="yearGift" class="present" aria-haspopup="dialog"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 13H28V29H4Z" fill="#a92740"/><path d="M2 9H30V16H2Z" fill="#db4550"/><path d="M16 10C-2 10 8 -6 16 10C24 -6 34 10 16 10" fill="none" stroke="#ad203a" stroke-width="3"/><path d="M14 9H18V29H14Z" fill="#fff5c3"/></svg><span>Открыть подарок</span></button></header>
+<div id="sky"><header id="year"><h2 id="hi2"></h2><p id="about"></p><button class="main" id="today" hidden></button><p id="status"></p></header>
 <main id="months"></main><img id="far" src="media/far.jpg" alt="" loading="lazy"></div>
 <canvas id="snow" aria-hidden="true"></canvas>
 <dialog id="dlg" aria-labelledby="dt"><div class="card"><div class="in" id="box"></div></div><button id="x" aria-label="Закрыть"><svg width="20" height="20" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M3 3 17 17M17 3 3 17"/></svg></button></dialog>
@@ -288,7 +286,7 @@ function postcard(evening){
 }
 const chosen=()=>G.evenings.find(e=>e.id===S.evening);
 function labelPresent(){
- for(const label of document.querySelectorAll('.present span'))label.textContent=chosen()?'Моё приглашение':'Открыть подарок'
+ $('#present span').textContent=chosen()?'Моё приглашение':'Открыть подарок'
 }
 function chooseEvening(index){
  const options=G.evenings,evening=options[index];
@@ -330,7 +328,7 @@ function openPresent(event){
  const evening=chosen();
  if(evening)myEvening(evening);else chooseEvening(0)
 }
-$('#present').onclick=$('#yearGift').onclick=openPresent;
+$('#present').onclick=openPresent;
 labelPresent();
 function letter(){if(!finale()){show('Звезда пока не горит',el('p',`Она загорится ${fmt(day(N))}, в последний день зимы.`),btn('Хорошо, подожду','main',()=>dlg.close()));return}
  S.open.end=1;save();draw();show(G.finale.title,...G.finale.text.map(t=>el('p',t)),...(G.from?[el('p',G.from)]:[]),btn('Закрыть','main',()=>dlg.close()))}
@@ -400,7 +398,7 @@ const state=v=>{
  $('#line').textContent=v==='out'?m.outside:v==='in'?m.before:v==='lit'?m.text[page]+signature:'';
  next.textContent=v==='out'?'Заглянуть в окно':v==='loading'?'Загружаю… Войти без пролёта':v==='in'?m.button:'Дальше';
  next.hidden=v==='lit'&&end;
- $('#present').hidden=!(v==='out'||(v==='lit'&&end));
+ $('#present').hidden=!next.hidden;
  $('#leave').hidden=!inn;$('#down').hidden=inn&&!(v==='lit'&&end);$('#music').hidden=v==='fly'
 };
 // На iPhone воспроизведение может быть запрещено, но первый кадр доступен.

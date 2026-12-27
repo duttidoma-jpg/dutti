@@ -86,8 +86,10 @@ test('flight, fireplace, tree, signature, exit and second flight', async ({page}
   await expect(page.locator('#lit')).toHaveCSS('opacity','1');
   await expect.poll(()=>page.locator('#lit').evaluate(v=>v.currentTime)).toBeGreaterThan(0);
   await checkWidth(page);
+  await expect(page.locator('#present')).toBeVisible();
   await page.locator('#leave').tap();
   await state(page,'out');
+  await expect(page.locator('#present')).toBeHidden();
   expect(await page.locator('video').evaluateAll(vs=>vs.every(v=>v.paused))).toBe(true);
   await page.locator('#tap').tap();
   await state(page,'fly');
@@ -162,11 +164,28 @@ test('unavailable fonts and repeated stalls cannot block the greeting', async ({
   await state(page,'in',18000);
 });
 
+async function openGift(page) {
+  const gift=page.locator('#present');
+  await expect(page.locator('.present')).toHaveCount(1);
+  await expect(page.locator('#sky .present')).toHaveCount(0);
+  await expect(gift).toBeHidden();
+  await page.locator('#next').tap();
+  await state(page,'in');
+  const speech=await page.evaluate(()=>GIFT.mood.text);
+  for (const line of speech) {
+    await expect(gift).toBeHidden();
+    await page.locator('#next').tap();
+    await expect(page.locator('#line')).toContainText(line);
+  }
+  await expect(page.locator('#next')).toBeHidden();
+  await gift.tap();
+}
+
 test('all invitations are available before January and export as PNG', async ({page}) => {
   await page.emulateMedia({reducedMotion:'reduce'});
   await page.goto('/dutti/?date=2026-12-26');
   await expect(page.locator('#months .glow')).toHaveCount(1);
-  await page.locator('#present').tap();
+  await openGift(page);
   for (const id of ['rink','walk','cinema']) {
     await page.locator('#box .main').tap();
     const file=page.locator('a[download]');
@@ -186,7 +205,7 @@ test('all invitations are available before January and export as PNG', async ({p
   await expect(page.locator('.ticket')).toHaveAttribute('alt',/Каток и какао/);
   await page.locator('#x').tap();
   await page.reload();
-  await page.locator('#yearGift').tap();
+  await openGift(page);
   await expect(page.locator('.ticket')).toHaveAttribute('alt',/Поход в кино/);
   await page.locator('#x').tap();
   await page.locator('[data-i="1"]').tap();
@@ -195,6 +214,7 @@ test('all invitations are available before January and export as PNG', async ({p
 });
 
 test('gift selection keeps existing answers and never sends on its own', async ({page}) => {
+  await page.emulateMedia({reducedMotion:'reduce'});
   await page.goto('/');
   await page.evaluate(()=>{
     localStorage.setItem('domik', JSON.stringify({open:{0:1},ans:{0:'Мой ответ'}}));
@@ -204,7 +224,7 @@ test('gift selection keeps existing answers and never sends on its own', async (
     Object.defineProperty(navigator,'share',{value:async data=>window.shared.push(data.text)});
   });
   await page.reload();
-  await page.locator('#present').tap();
+  await openGift(page);
   await page.getByRole('button',{name:'Хочу на каток'}).tap();
   expect(await page.evaluate(()=>JSON.parse(localStorage.domik))).toMatchObject({
     open:{0:1},ans:{0:'Мой ответ'},evening:'rink'
