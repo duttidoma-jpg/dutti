@@ -160,3 +160,55 @@ test('unavailable fonts and repeated stalls cannot block the greeting', async ({
   await state(page,'fly');
   await state(page,'in',18000);
 });
+
+test('all invitations are available before January and export as PNG', async ({page}) => {
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await page.goto('/dutti/?date=2026-12-26');
+  await expect(page.locator('#months .glow')).toHaveCount(0);
+  await page.locator('#present').tap();
+  for (const id of ['rink','walk','cinema']) {
+    await page.locator('#box .main').tap();
+    const file=page.locator('a[download]');
+    await expect(file).toHaveAttribute('download','winter-'+id+'.png');
+    await expect(file).toHaveAttribute('href',/^data:image\/png;base64,/);
+    const dimensions=await file.evaluate(async a=>{
+      const image=new Image();
+      image.src=a.href;
+      await image.decode();
+      return [image.width,image.height];
+    });
+    expect(dimensions).toEqual([1280,1376]);
+    await checkWidth(page);
+    await page.locator('.change').tap();
+    await page.getByLabel('Следующий вариант').tap();
+  }
+  await expect(page.locator('.ticket')).toHaveAttribute('alt',/Каток и какао/);
+  await page.locator('#x').tap();
+  await page.reload();
+  await page.locator('#yearGift').tap();
+  await expect(page.locator('.ticket')).toHaveAttribute('alt',/Кино под пледом/);
+  await page.locator('#x').tap();
+  await page.locator('[data-i="0"]').tap();
+  await expect(page.locator('#dt')).toHaveText('Ещё не горит');
+  await expect(page.locator('#dlg')).not.toHaveClass(/gifting/);
+});
+
+test('gift selection keeps existing answers and never sends on its own', async ({page}) => {
+  await page.goto('/');
+  await page.evaluate(()=>{
+    localStorage.setItem('domik', JSON.stringify({open:{0:1},ans:{0:'Мой ответ'}}));
+  });
+  await page.addInitScript(()=>{
+    window.shared=[];
+    Object.defineProperty(navigator,'share',{value:async data=>window.shared.push(data.text)});
+  });
+  await page.reload();
+  await page.locator('#present').tap();
+  await page.getByRole('button',{name:'Хочу на каток'}).tap();
+  expect(await page.evaluate(()=>JSON.parse(localStorage.domik))).toMatchObject({
+    open:{0:1},ans:{0:'Мой ответ'},evening:'rink'
+  });
+  expect(await page.evaluate(()=>window.shared)).toEqual([]);
+  await page.getByText('Поделиться выбором',{exact:true}).tap();
+  expect(await page.evaluate(()=>window.shared)).toEqual(['Выбираю каток и какао! Когда пойдём?']);
+});
