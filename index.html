@@ -321,7 +321,7 @@ function myEvening(evening){
  let attachment;
  const share=send(evening.reply,()=>attachment);
  if(!G.telegram)share.textContent=navigator.share?'Поделиться выбором':'Скопировать ответ';
- share.classList.remove('main');share.classList.add('btn');
+ share.classList.add('btn');(G.telegram?download:share).classList.remove('main');
  image.onload=()=>{
   const canvas=el('canvas');canvas.width=1280;canvas.height=1376;
   try{
@@ -332,7 +332,7 @@ function myEvening(evening){
    })
   }catch(e){download.href=image.src;download.download='winter-'+evening.id+'.svg'}
  };
- show('Твоё приглашение',image,download,note,share,change)
+ show('Твоё приглашение',image,...(G.telegram?[share,note,download]:[download,note,share]),change)
 }
 function openPresent(event){
  last='#'+event.currentTarget.id;
