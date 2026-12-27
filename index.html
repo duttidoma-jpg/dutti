@@ -73,11 +73,22 @@ textarea{font:inherit;width:100%;min-height:84px;padding:12px;border:2px solid #
 .field{position:relative;height:250px;border-radius:12px;background:#1d3a68;overflow:hidden;touch-action:manipulation}
 .field button{position:absolute;width:60px;height:60px;padding:8px;background:none}
 @media(prefers-reduced-motion:reduce){.new .glow,.leaf{animation:none!important}.leaf{display:none}#fire{animation:none!important}html{scroll-behavior:auto!important}#snow{display:none}}
-#acts>div{align-items:center}
+#acts>div{align-items:center}#down:not([hidden]){display:inline-flex;align-items:center;justify-content:center}
 #acts .soft{font-size:15px;padding:9px 10px}
-.present{display:inline-flex;align-items:center;justify-content:center;gap:10px;background:linear-gradient(#ffebae,#ffce72);color:#542238;box-shadow:0 2px 0 #c38346,0 0 20px #ffc45429}
-.present svg{width:26px;height:26px;flex-shrink:0}
-#present{width:min(100%,360px)}
+/* Поверх красного подарка под ёлкой: сам подарок нарисован в видео */
+#under{position:absolute;z-index:2;bottom:0;left:50%;width:var(--w);height:calc(var(--w)*16/9);transform:translateX(-50%);pointer-events:none}
+.present{position:absolute;left:14.5%;top:64.5%;width:26%;height:14%;min-height:0;padding:0;border-radius:24px;background:none;pointer-events:auto;animation:appear .8s both}
+.present[hidden]{display:none}
+.present::before{content:"";position:absolute;inset:-42%;background:radial-gradient(closest-side,#ffc85a1f 30%,#ffd77ab3 52%,#ffb53a00);mix-blend-mode:screen;animation:glow 2s ease-in-out infinite}
+.present span{position:absolute;left:0;bottom:calc(100% + 4px);white-space:nowrap;background:linear-gradient(#ffebae,#ffce72);color:#542238;font-size:16px;font-weight:700;line-height:1.2;padding:11px 16px;border-radius:14px;box-shadow:0 2px 0 #c38346,0 4px 18px #0007;animation:nudge 2s ease-in-out infinite}
+.present span::after{content:"";position:absolute;left:38px;top:100%;border:8px solid #0000;border-top-color:#c38346;border-bottom:0}
+.present i{position:absolute;width:16px;height:16px;background:#fff6cf;clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);animation:spark 2.4s ease-in-out infinite}
+.present i:nth-child(1){left:4%;top:22%}.present i:nth-child(2){left:84%;top:10%;animation-delay:.6s}.present i:nth-child(3){left:92%;top:66%;animation-delay:1.2s}.present i:nth-child(4){left:42%;top:4%;animation-delay:1.8s}
+@keyframes appear{from{opacity:0}}
+@keyframes glow{0%,100%{opacity:.45;transform:scale(.92)}50%{opacity:1;transform:scale(1.06)}}
+@keyframes nudge{50%{transform:translateY(-5px)}}
+@keyframes spark{0%,100%{opacity:0;transform:scale(.2)}50%{opacity:1;transform:scale(1) rotate(45deg)}}
+@media(prefers-reduced-motion:reduce){.present,.present *,.present::before{animation:none}}
 #dlg.gifting{width:min(100% - 24px,376px)}
 .gifting .card{background:#ffdf98;border-color:#ffeab3;max-height:92vh;max-height:92svh;overscroll-behavior:contain}
 .gifting .in{padding:10px 14px 14px;gap:10px}
@@ -97,7 +108,8 @@ textarea{font:inherit;width:100%;min-height:84px;padding:12px;border:2px solid #
 <section id="hero" data-state="out">
 <div id="view"><img id="out" src="media/out.jpg" alt="Заснеженный бревенчатый домик в ночном лесу: горит окно, рядом снеговик"><video id="fly" src="media/fly.mp4" muted playsinline preload="auto"></video><video id="dim" src="media/dim.mp4" muted playsinline loop preload="none"></video><video id="lit" src="media/lit.mp4" muted playsinline loop preload="none"></video><i id="fire"></i><button id="tap" aria-label="Заглянуть в окно домика"></button></div>
 <i id="shade"></i><div id="talk"><h1 id="hi">С наступающим!</h1><p id="line" aria-live="polite"></p></div>
-<div id="acts"><button class="main" id="next" aria-live="polite">Заглянуть в окно</button><button id="present" hidden class="present" aria-haspopup="dialog"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 13H28V29H4Z" fill="#a92740"/><path d="M2 9H30V16H2Z" fill="#db4550"/><path d="M16 10C-2 10 8 -6 16 10C24 -6 34 10 16 10" fill="none" stroke="#ad203a" stroke-width="3"/><path d="M14 9H18V29H14Z" fill="#fff5c3"/></svg><span>Открыть подарок</span></button><div><a class="btn soft" id="down" href="#year">Гирлянда</a><button class="soft" id="music" aria-pressed="false">Включить музыку</button><button class="soft" id="leave">На улицу</button></div></div>
+<div id="under"><button id="present" hidden class="present" aria-haspopup="dialog"><i></i><i></i><i></i><i></i><span>Открыть подарок</span></button></div>
+<div id="acts"><button class="main" id="next" aria-live="polite">Заглянуть в окно</button><div><a class="btn soft" id="down" href="#year">Гирлянда</a><button class="soft" id="music" aria-pressed="false">Включить музыку</button><button class="soft" id="leave">На улицу</button></div></div>
 </section>
 <div id="sky"><header id="year"><h2 id="hi2"></h2><p id="about"></p><button class="main" id="today" hidden></button><p id="status"></p></header>
 <main id="months"></main><img id="far" src="media/far.jpg" alt="" loading="lazy"></div>
