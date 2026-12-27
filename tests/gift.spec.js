@@ -230,6 +230,10 @@ test('gift selection keeps existing answers and never sends on its own', async (
     open:{0:1},ans:{0:'Мой ответ'},evening:'rink'
   });
   expect(await page.evaluate(()=>window.shared)).toEqual([]);
+  await expect(page.getByText('Отправить в Telegram',{exact:true})).toHaveAttribute('href',
+    'https://t.me/duttidoma?text='+encodeURIComponent('Выбираю каток и какао! Когда пойдём?'));
+  // Без ника остаётся обычная кнопка «Поделиться».
+  await page.evaluate(()=>{GIFT.telegram='';myEvening(GIFT.evenings[0])});
   await page.getByText('Поделиться выбором',{exact:true}).tap();
   expect(await page.evaluate(()=>window.shared)).toEqual(['Выбираю каток и какао! Когда пойдём?']);
 });
