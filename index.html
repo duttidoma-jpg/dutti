@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ru"><head><meta charset="utf-8">
 <title>Лесной домик</title>
-<meta name="claude:search" content="Новогодняя открытка: заснеженный лесной домик, в окно которого можно заглянуть, комната с камином и ёлкой и гирлянда, где каждую пятницу года загорается новый огонёк с вопросом, предсказанием или игрой. Похоже на адвент-календарь.">
+<meta name="claude:search" content="Новогодняя открытка: заснеженный лесной домик, в окно которого можно заглянуть, комната с камином и ёлкой и гирлянда, где каждый день до конца зимы загорается новый огонёк с вопросом, предсказанием или игрой. Похоже на адвент-календарь.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#14294f">
 <link rel="icon" href="data:,">
@@ -23,7 +23,12 @@ header p{margin:12px auto 0;max-width:38ch;text-wrap:pretty}
 #months svg{display:block;width:100%;overflow:visible;font-family:Nunito,system-ui,sans-serif}
 #months [role=button]{cursor:pointer;outline:none}#months [role=button]:focus-visible .frame{stroke:#fff;stroke-width:5}
 #months .glow{pointer-events:none}.new .glow{animation:g 2.2s ease-in-out infinite}@keyframes g{50%{opacity:.3}}
-#status{font-weight:700;min-height:1.5em}
+#status{font-weight:700;font-size:15px}
+#status:empty{display:none}
+#today{display:block;margin:20px auto 6px;background:#ffdc94;color:#542238;box-shadow:0 2px 0 #c38346}
+#today[hidden]{display:none}
+#months h3{margin:12px 0 6px}
+#months [aria-current=date] text{fill:#ffdf92;font-weight:800;text-decoration:underline}
 #far{display:block;width:100%;height:min(150vw,760px);object-fit:cover;object-position:50% 100%;margin-top:-40px;-webkit-mask:linear-gradient(#0000,#000 38%);mask:linear-gradient(#0000,#000 38%)}
 .old{display:none}.old[open]{display:block;position:fixed;z-index:9;inset:0;margin:auto;height:fit-content;height:-webkit-fit-content}
 #snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
@@ -94,9 +99,9 @@ textarea{font:inherit;width:100%;min-height:84px;padding:12px;border:2px solid #
 <section id="hero" data-state="out">
 <div id="view"><img id="out" src="media/out.jpg" alt="Заснеженный бревенчатый домик в ночном лесу: горит окно, рядом снеговик"><video id="fly" src="media/fly.mp4" muted playsinline preload="auto"></video><video id="dim" src="media/dim.mp4" muted playsinline loop preload="none"></video><video id="lit" src="media/lit.mp4" muted playsinline loop preload="none"></video><i id="fire"></i><button id="tap" aria-label="Заглянуть в окно домика"></button></div>
 <i id="shade"></i><div id="talk"><h1 id="hi">С наступающим!</h1><p id="line" aria-live="polite"></p></div>
-<div id="acts"><button class="main" id="next" aria-live="polite">Заглянуть в окно</button><button id="present" class="present" aria-haspopup="dialog"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 13H28V29H4Z" fill="#a92740"/><path d="M2 9H30V16H2Z" fill="#db4550"/><path d="M16 10C-2 10 8 -6 16 10C24 -6 34 10 16 10" fill="none" stroke="#ad203a" stroke-width="3"/><path d="M14 9H18V29H14Z" fill="#fff5c3"/></svg><span>Открыть подарок</span></button><div><a class="btn soft" id="down" href="#year">Гирлянда на год</a><button class="soft" id="music" aria-pressed="false">Включить музыку</button><button class="soft" id="leave">На улицу</button></div></div>
+<div id="acts"><button class="main" id="next" aria-live="polite">Заглянуть в окно</button><button id="present" class="present" aria-haspopup="dialog"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 13H28V29H4Z" fill="#a92740"/><path d="M2 9H30V16H2Z" fill="#db4550"/><path d="M16 10C-2 10 8 -6 16 10C24 -6 34 10 16 10" fill="none" stroke="#ad203a" stroke-width="3"/><path d="M14 9H18V29H14Z" fill="#fff5c3"/></svg><span>Открыть подарок</span></button><div><a class="btn soft" id="down" href="#year">Гирлянда</a><button class="soft" id="music" aria-pressed="false">Включить музыку</button><button class="soft" id="leave">На улицу</button></div></div>
 </section>
-<div id="sky"><header id="year"><h2 id="hi2"></h2><p id="about"></p><p id="status"></p><button id="yearGift" class="present" aria-haspopup="dialog"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 13H28V29H4Z" fill="#a92740"/><path d="M2 9H30V16H2Z" fill="#db4550"/><path d="M16 10C-2 10 8 -6 16 10C24 -6 34 10 16 10" fill="none" stroke="#ad203a" stroke-width="3"/><path d="M14 9H18V29H14Z" fill="#fff5c3"/></svg><span>Открыть подарок</span></button></header>
+<div id="sky"><header id="year"><h2 id="hi2"></h2><p id="about"></p><button class="main" id="today" hidden></button><p id="status"></p><button id="yearGift" class="present" aria-haspopup="dialog"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M4 13H28V29H4Z" fill="#a92740"/><path d="M2 9H30V16H2Z" fill="#db4550"/><path d="M16 10C-2 10 8 -6 16 10C24 -6 34 10 16 10" fill="none" stroke="#ad203a" stroke-width="3"/><path d="M14 9H18V29H14Z" fill="#fff5c3"/></svg><span>Открыть подарок</span></button></header>
 <main id="months"></main><img id="far" src="media/far.jpg" alt="" loading="lazy"></div>
 <canvas id="snow" aria-hidden="true"></canvas>
 <dialog id="dlg" aria-labelledby="dt"><div class="card"><div class="in" id="box"></div></div><button id="x" aria-label="Закрыть"><svg width="20" height="20" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M3 3 17 17M17 3 3 17"/></svg></button></dialog>
@@ -145,7 +150,7 @@ textarea{font:inherit;width:100%;min-height:84px;padding:12px;border:2px solid #
    <path d="M112 85Q111 116 124 131Q155 143 190 131Q203 114 201 85Z" fill="url(#red)" stroke="#7d1934" stroke-width="2"/>
    <ellipse cx="156" cy="85" rx="45" ry="8" fill="#6c362b" stroke="#fff1d2" stroke-width="4"/>
    <g fill="#fff4e1"><rect x="134" y="75" width="16" height="12" rx="4" transform="rotate(10 142 81)"/><rect x="156" y="77" width="14" height="12" rx="3" transform="rotate(-15 163 83)"/></g>
-   <path d="M157 128Q127 107 145 103Q152 101 157 109Q164 98 172 104Q184 112 157 128" fill="#ffefdb"/>
+   <path d="M156 100V129M144 107L168 122M144 122L168 107M150 103L156 108L162 103M150 125L156 120L162 125" fill="none" stroke="#ffefdb" stroke-width="2.5"/>
   </g>
   <g id="cinema" transform="rotate(-6 160 99)">
    <rect x="111" y="78" width="100" height="58" fill="#16293f" stroke="#fff0cb" stroke-width="2" rx="5"/>
@@ -156,7 +161,7 @@ textarea{font:inherit;width:100%;min-height:84px;padding:12px;border:2px solid #
  </g>
  <path d="M0 151Q70 139 160 150Q240 158 320 143V165H0" fill="#fff5db"/>
  <g fill="#a83046" text-anchor="middle" font-family="Arial,sans-serif">
-  <text x="160" y="173" font-size="11.5" font-weight="bold" letter-spacing="2">ВЕЧЕР НА ДВОИХ</text>
+  <text x="160" y="173" font-size="11.5" font-weight="bold" letter-spacing="2">ЗИМНЕЕ ПРИГЛАШЕНИЕ</text>
   <text id="occasion" x="160" y="205" font-family="Georgia,serif" font-size="27" font-weight="bold" fill="#182c48"/>
   <text id="invitation" x="160" y="231" fill="#422f39" font-size="16"/>
   <path d="M12 298H308" stroke="#ce9d6d" stroke-width="1.3" stroke-dasharray="4 4"/>
@@ -171,7 +176,7 @@ textarea{font:inherit;width:100%;min-height:84px;padding:12px;border:2px solid #
 // iOS до 15.4 не знает <dialog>
 for(const d of document.querySelectorAll('dialog'))if(!d.showModal){d.classList.add('old');d.showModal=()=>{d.setAttribute('open','');d.open=true};d.close=()=>{d.removeAttribute('open');d.open=false;d.dispatchEvent(new Event('close'))};d.open=false}
 const G=window.GIFT,$=s=>document.querySelector(s),box=$('#box'),dlg=$('#dlg');
-// ?date=2027-06-01 показывает дом таким, каким он будет в этот день
+// ?date=2027-02-01 показывает дом таким, каким он будет в этот день
 const fake=/^(\d{4})-(\d\d)-(\d\d)$/.exec(new URLSearchParams(location.search).get('date')||'');
 const now=()=>fake?new Date(+fake[1],fake[2]-1,+fake[3],12):new Date();
 const KEY=fake?'domik-preview':'domik';
@@ -179,9 +184,9 @@ let S={open:{},ans:{}};
 try{S=Object.assign(S,JSON.parse(localStorage.getItem(KEY)))}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const [Y,M,D]=G.start,N=G.windows.length;
-const day=i=>new Date(Y,M-1,D+i*7);
+const day=i=>new Date(Y,M-1,D+i);
 const ready=i=>now()>=day(i);
-const finale=()=>now()>=new Date(Y,11,31);
+const finale=()=>ready(N);
 const fmt=d=>d.toLocaleDateString('ru-RU',{day:'numeric',month:'long'});
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text!=null)e.textContent=text;if(cls)e.className=cls;return e};
@@ -189,21 +194,60 @@ const btn=(text,cls,fn)=>{const b=el('button',text,cls);b.type='button';b.onclic
 
 const star=-1,cols=['#ffc552','#ff5d4d','#5cb8ff','#66d487','#ff9ad0'];
 const bulb=(x,y,i,o,r,label,name)=>{const c=cols[(i+5)%5],n=r&&!o;
- return `<g role="button" tabindex="0" data-i="${i}" class="${n?'new':''}" transform="translate(${x} ${y})" aria-label="${name}"><rect x="-33" y="-12" width="66" height="96" fill="transparent"/>
+ return `<g role="button" tabindex="0" data-i="${i}" class="${n?'new':''}" transform="translate(${x} ${y})" aria-label="${name}"><rect x="-29" y="-12" width="58" height="96" fill="transparent"/>
  ${r?`<circle class="glow" cy="29" r="${n?46:36}" fill="url(#g${(i+5)%5})"/>`:''}
  ${i===star?`<path d="M0-4V8" stroke="#0a142b" stroke-width="2"/><path class="frame" d="M0 5l8 16 18 3-13 12 3 18-16-9-16 9 3-18-13-12 18-3z" fill="${r?'#ffd479':'#2b3d63'}" stroke="${r?'#fff3d6':'#4d6391'}" stroke-width="2" stroke-linejoin="round"/>`
  :`<path d="M-6-5H6V9H-6z" fill="#17233f"/><path d="M-6-1H6M-6 4H6" stroke="#32456e" stroke-width="1.5"/><path class="frame" d="M-6 9C-20 18-20 34-11 44-6 50-2 54 0 56 2 54 6 50 11 44 20 34 20 18 6 9z" fill="${r?c:'#2b3d63'}" stroke="${r?'#fff8e6':'#4d6391'}" stroke-width="${n?2.5:1.5}"/>${r?`<path d="M0 20q-7 9-1 22 8-11 1-22" fill="#fffbe8"/>`:''}<path d="M-9 20q-4 8 0 16" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" opacity="${r?.85:.25}"/>`}
- <text y="78" text-anchor="middle" fill="${r?'#fff':'#b3c3e2'}" font-size="15" font-weight="${n?700:400}">${label}</text></g>`};
+ <text y="78" text-anchor="middle" fill="${r?'#fff':'#b3c3e2'}" font-size="17" font-weight="${n?700:400}">${label}</text></g>`};
 const defs=`<defs>${cols.map((c,k)=>`<radialGradient id="g${k}"><stop stop-color="${c}" stop-opacity=".75"/><stop offset="1" stop-color="${c}" stop-opacity="0"/></radialGradient>`).join('')}</defs>`;
-const waiting=()=>[...G.windows.keys()].filter(i=>ready(i)&&!S.open[i]);
+const days=[...G.windows.keys(),star];
+const dateOf=i=>day(i===star?N:i);
+const opened=i=>S.open[i===star?'end':i];
+const months=[];
+for(const i of days){
+ const d=dateOf(i);
+ if(!months.length||months[months.length-1].month!==d.getMonth())
+  months.push({month:d.getMonth(),name:d.toLocaleDateString('ru-RU',{month:'long'}),items:[]});
+ months[months.length-1].items.push(i)
+}
+function strand(items,first,today){
+ const bulbs=items.map((i,j)=>{
+  const x=210+(j-(items.length-1)/2)*60;
+  const y=13+24*(1-((x-210)/210)**2);
+  const d=dateOf(i),r=d<=today,o=r&&opened(i);
+  return bulb(x,y,i,o,r,d.getDate(),`${fmt(d)}: ${o?'открыто':r?'можно открыть':'ещё не горит'}`)
+ });
+ return `<svg viewBox="0 0 420 125" role="group">${first?defs:''}<path d="M-420 12Q-210 60 0 12Q210 60 420 12T840 12" fill="none" stroke="#0a142b" stroke-width="3.5"/>${bulbs.join('')}</svg>`
+}
+let midnight;
 function draw(){
- const f=finale(),near=waiting(),by=[];
- G.windows.forEach((_,i)=>{const d=day(i),k=d.getFullYear()*12+d.getMonth();(by.find(m=>m.k===k)||(by.push({k,d,a:[]}),by[by.length-1])).a.push(i)});
- $('#months').innerHTML=by.map((m,q)=>{const items=q===by.length-1?[...m.a,star]:m.a,n=items.length,y=x=>16+30*(1-((x-190)/190)**2);
-  return `<section><h3>${m.d.toLocaleDateString('ru-RU',{month:'long'})}</h3><svg viewBox="0 0 380 134" role="group">${q?'':defs}<path d="M-400 16Q-200 46 0 16 190 76 380 16 580 46 780 16" fill="none" stroke="#0a142b" stroke-width="3.5"/>${items.map((i,j)=>{const x=190+(j-(n-1)/2)*(n>4?70:84),o=i===star?S.open.end:S.open[i],r=i===star?f:ready(i),d=i===star?new Date(Y,11,31):day(i);return bulb(x,y(x)+4,i,o,r,d.getDate(),`${fmt(d)}: ${o?'открыто':r?'можно открыть':'ещё не горит'}`)}).join('')}</svg></section>`}).join('');
- const nx=[...G.windows.keys()].find(i=>!ready(i));
- $('#hi').textContent='С наступающим, '+G.name+'!';$('#hi2').textContent=G.year.title;$('#about').textContent=G.year.text;
- $('#status').textContent=f&&!S.open.end?'Загорелась звезда. Нажми на неё.':near.length?(near.length===1?`Горит огонёк за ${fmt(day(near[0]))}. Нажми на него.`:`Тебя ждут огоньки: ${near.length}.`):nx!=null?`Следующий загорится ${fmt(day(nx))}.`:'Вся гирлянда горит.';
+ const today=now();
+ const current=days.find(i=>dateOf(i).toDateString()===today.toDateString());
+ $('#months').innerHTML=months.map((m,q)=>{
+  const rows=[];
+  for(let j=0;j<m.items.length;j+=7)rows.push(strand(m.items.slice(j,j+7),!q&&!j,today));
+  return `<section><h3>${m.name}</h3>${rows.join('')}</section>`
+ }).join('');
+ if(current!==undefined)$(`[data-i="${current}"]`).setAttribute('aria-current','date');
+ const greeting=today.getFullYear()===Y?'С наступающим':today.getMonth()===0&&today.getDate()<=7?'С Новым годом':'Привет';
+ $('#hi').textContent=greeting+', '+G.name+'!';
+ $('#hi2').textContent=G.year.title;
+ $('#about').textContent=G.year.text;
+ const button=$('#today'),status=$('#status');
+ button.hidden=current===undefined;
+ if(current===undefined){
+  status.textContent=today<day(0)?`Первый огонёк загорится ${fmt(day(0))}.`:'Вся гирлянда горит. Можно открыть любой огонёк и звезду.'
+ }else{
+  const noun=current===star?'звезду':'огонёк';
+  button.textContent=`Открыть ${noun} · ${fmt(today)}`;
+  button.onclick=()=>{last='#today';current===star?letter():open(current)};
+  status.textContent=!opened(current)?'':current===star?'Вся гирлянда горит.':current===N-1?'Завтра загорится звезда.':'Новый огонёк зажжётся завтра.'
+ }
+ if(!fake){
+  clearTimeout(midnight);
+  const nextDay=new Date(today.getFullYear(),today.getMonth(),today.getDate()+1);
+  midnight=setTimeout(draw,nextDay-today+50)
+ }
 }
 function show(title,...kids){const h=el('h2',title);h.id='dt';box.replaceChildren(h,...kids);if(!dlg.open){document.querySelectorAll('.leaf').forEach(e=>e.remove());dlg.append(el('i',null,'leaf'));dlg.showModal()}$('.card').scrollTop=0}
 function send(text,attachment){
@@ -254,7 +298,7 @@ function chooseEvening(index){
   b.setAttribute('aria-label',label);return b
  };
  nav.append(arrow(-1,'←','Предыдущий вариант'),el('span',`${index+1} из ${options.length}`),arrow(1,'→','Следующий вариант'));
- show('Выбери свой вечер',postcard(evening),nav,btn(evening.action,'main',()=>{
+ show('Куда пойдём?',postcard(evening),nav,btn(evening.action,'main',()=>{
   S.evening=evening.id;save();labelPresent();myEvening(evening);
   if(playing)[79,83,86,91].forEach((note,i)=>ding(note,i*.13,.09))
  }))
@@ -262,8 +306,8 @@ function chooseEvening(index){
 function myEvening(evening){
  const image=postcard(evening),download=el('a','Скачать открытку','btn main');
  download.download='winter-'+evening.id+'.png';
- const note=el('small','Пришли мне свой выбор, и договоримся, когда увидимся.');
- const change=btn('Выбрать другой вечер','change',()=>chooseEvening(G.evenings.indexOf(evening)));
+ const note=el('small','Если захочешь пойти, напиши мне. Дату подберём вместе.');
+ const change=btn('Посмотреть другие варианты','change',()=>chooseEvening(G.evenings.indexOf(evening)));
  let attachment;
  const share=send(evening.reply,()=>attachment);
  if(!G.telegram)share.textContent=navigator.share?'Поделиться выбором':'Скопировать ответ';
@@ -288,7 +332,7 @@ function openPresent(event){
 }
 $('#present').onclick=$('#yearGift').onclick=openPresent;
 labelPresent();
-function letter(){if(!finale()){show('Звезда ждёт праздника',el('p','Она загорится 31 декабря, последней.'),btn('Хорошо, подожду','main',()=>dlg.close()));return}
+function letter(){if(!finale()){show('Звезда пока не горит',el('p',`Она загорится ${fmt(day(N))}, в последний день зимы.`),btn('Хорошо, подожду','main',()=>dlg.close()));return}
  S.open.end=1;save();draw();show(G.finale.title,...G.finale.text.map(t=>el('p',t)),...(G.from?[el('p',G.from)]:[]),btn('Закрыть','main',()=>dlg.close()))}
 function question(i){const w=G.windows[i],a=S.ans[i];
  const set=v=>{S.ans[i]=v;save();question(i)};
@@ -309,9 +353,13 @@ function game(i){clearInterval(timer);const f=el('div',null,'field'),p=el('p',S.
   const move=()=>{s.style.left=Math.random()*(f.clientWidth-60)+'px';s.style.top=Math.random()*190+'px'};f.append(s);move();
   timer=setInterval(()=>{t--;label();if(t<=0){clearInterval(timer);s.remove();const best=Math.max(n,S.ans[i]||0);S.ans[i]=best;save();p.textContent=`Поймано: ${n}. Рекорд: ${best}`;go.textContent='Ещё раз';go.hidden=false;box.querySelector('.main.btn')?.remove();const sh=send(`Мой рекорд по снежинкам: ${best}. Побьёшь?`);sh.classList.add('btn');go.after(sh)}},1000)});
  show(G.windows[i].q,f,p,go)}
+function riddle(i){
+ const w=G.windows[i];
+ show(w.q,btn('Узнать ответ','main',()=>show(w.q,el('p',w.after,'ans'),btn('Закрыть','main',()=>dlg.close()))))
+}
 function open(i){
  if(!ready(i)){show('Ещё не горит',el('p',`Этот огонёк загорится ${fmt(day(i))}.`),btn('Хорошо, подожду','main',()=>dlg.close()));return}
- S.open[i]=1;save();draw();({choice:question,text:question,cookie,ball,game})[G.windows[i].t](i)}
+ S.open[i]=1;save();draw();({choice:question,text:question,cookie,ball,game,riddle})[G.windows[i].t](i)}
 // музыкальная шкатулка: Jingle Bells (1857), [нота, длительность]
 const tune=[[76,1],[76,1],[76,2],[76,1],[76,1],[76,2],[76,1],[79,1],[72,1.5],[74,.5],[76,4],[77,1],[77,1],[77,1.5],[77,.5],[77,1],[76,1],[76,1],[76,.5],[76,.5],[76,1],[74,1],[74,1],[76,1],[74,2],[79,2],[76,1],[76,1],[76,2],[76,1],[76,1],[76,2],[76,1],[79,1],[72,1.5],[74,.5],[76,4],[77,1],[77,1],[77,1.5],[77,.5],[77,1],[76,1],[76,1],[76,.5],[76,.5],[79,1],[79,1],[77,1],[74,1],[72,4]];
 let ac,mt,volume,suspendTimer,playing=false;
@@ -407,12 +455,10 @@ let last;
 const act=e=>{const g=e.target.closest('[role=button]');if(!g)return;const i=+g.dataset.i;last=`[data-i="${i}"]`;i===star?letter():open(i)};
 $('#months').addEventListener('click',act);
 $('#months').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();act(e)}});
-// сразу к тому огоньку, который её ждёт
-$('#down').onclick=e=>{const i=waiting()[0];if(i>4){e.preventDefault();$(`[data-i="${i}"]`).scrollIntoView({block:'center',behavior:still?'auto':'smooth'})}};
 $('#x').onclick=()=>dlg.close();
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 dlg.addEventListener('close',()=>{dlg.classList.remove('gifting');clearInterval(timer);if(last)$(last)?.focus({preventScroll:true})});
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing)music(false);if(!document.hidden&&!dlg.open)draw()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing)music(false);if(!document.hidden)draw()});
 draw();
 if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
  const c=$('#snow'),x=c.getContext('2d'),vw=$('#view');let show=1;const puffs=Array.from({length:16},(_,i)=>i/16);let W,H;const size=()=>{W=c.width=innerWidth;H=c.height=innerHeight};size();addEventListener('resize',size);

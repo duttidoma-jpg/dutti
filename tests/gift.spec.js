@@ -19,25 +19,26 @@ async function checkWidth(page) {
 const state = (page, value, timeout=6000) =>
   expect(page.locator('#hero')).toHaveAttribute('data-state', value, {timeout});
 
-test('each Friday and the final star unlock at local midnight', async ({page}) => {
+test('each winter day and the final star unlock at local midnight', async ({page}) => {
   await page.emulateMedia({reducedMotion:'reduce'});
-  await page.clock.setFixedTime(new Date('2026-12-30T12:00:00Z'));
+  await page.clock.setFixedTime(new Date('2026-12-25T12:00:00Z'));
   await page.goto('/dutti/');
-  await expect(page.locator('#months [data-i]')).toHaveCount(53);
+  await expect(page.locator('#months [data-i]')).toHaveCount(65);
   const titles = await page.evaluate(() => [...GIFT.windows.map(w => w.q), GIFT.finale.title]);
-  expect(titles.length).toBe(53);
-  for (let week=0; week<=52; week++) {
-    const id = week===52 ? -1 : week;
+  expect(titles.length).toBe(65);
+  for (let offset=0; offset<=64; offset++) {
+    const id = offset===64 ? -1 : offset;
     const target = page.locator(`[data-i="${id}"]`);
-    const midnight = await page.evaluate(n => +new Date(2027,0,1+n*7), week);
+    const midnight = await page.evaluate(n => +new Date(2026,11,26+n), offset);
     for (const before of [true,false]) {
       await page.clock.setFixedTime(midnight - Number(before));
       await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
+      if(!before)await expect(target).toHaveAttribute('aria-current','date');
       await expect(target.locator('.glow')).toHaveCount(before ? 0 : 1);
       await target.dispatchEvent('click');
       await expect(page.locator('#dlg')).toBeVisible();
-      const locked = id===-1 ? 'Звезда ждёт праздника' : 'Ещё не горит';
-      await expect(page.locator('#dt')).toHaveText(before ? locked : titles[week]);
+      const locked = id===-1 ? 'Звезда пока не горит' : 'Ещё не горит';
+      await expect(page.locator('#dt')).toHaveText(before ? locked : titles[offset]);
       await page.locator('#x').dispatchEvent('click');
     }
   }
@@ -164,7 +165,7 @@ test('unavailable fonts and repeated stalls cannot block the greeting', async ({
 test('all invitations are available before January and export as PNG', async ({page}) => {
   await page.emulateMedia({reducedMotion:'reduce'});
   await page.goto('/dutti/?date=2026-12-26');
-  await expect(page.locator('#months .glow')).toHaveCount(0);
+  await expect(page.locator('#months .glow')).toHaveCount(1);
   await page.locator('#present').tap();
   for (const id of ['rink','walk','cinema']) {
     await page.locator('#box .main').tap();
@@ -186,9 +187,9 @@ test('all invitations are available before January and export as PNG', async ({p
   await page.locator('#x').tap();
   await page.reload();
   await page.locator('#yearGift').tap();
-  await expect(page.locator('.ticket')).toHaveAttribute('alt',/Кино под пледом/);
+  await expect(page.locator('.ticket')).toHaveAttribute('alt',/Поход в кино/);
   await page.locator('#x').tap();
-  await page.locator('[data-i="0"]').tap();
+  await page.locator('[data-i="1"]').tap();
   await expect(page.locator('#dt')).toHaveText('Ещё не горит');
   await expect(page.locator('#dlg')).not.toHaveClass(/gifting/);
 });
@@ -211,4 +212,39 @@ test('gift selection keeps existing answers and never sends on its own', async (
   expect(await page.evaluate(()=>window.shared)).toEqual([]);
   await page.getByText('Поделиться выбором',{exact:true}).tap();
   expect(await page.evaluate(()=>window.shared)).toEqual(['Выбираю каток и какао! Когда пойдём?']);
+});
+
+test('day shortcut, missed lights, riddles and end of winter',async({page})=>{
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await page.goto('/dutti/?date=2027-02-16#year');
+  await expect(page.locator('#months h3')).toHaveText(['декабрь','январь','февраль']);
+  await expect(page.locator('#months .glow')).toHaveCount(53);
+  await expect(page.locator('#today')).toContainText('16 февраля');
+  await page.locator('#today').tap();
+  await page.getByText('Узнать ответ').tap();
+  await expect(page.locator('.ans')).toContainText('Сосулька');
+  await page.locator('#x').tap();
+  await expect(page.locator('#status')).toContainText('завтра');
+  await page.locator('[data-i="0"]').tap();
+  await expect(page.locator('#answer')).toBeVisible();
+  await page.goto('/?date=2027-02-28#year');
+  await expect(page.locator('#today')).toContainText('звезду');
+  await page.locator('#today').tap();
+  await expect(page.locator('#dt')).toContainText('прощание с зимой');
+  await page.goto('/?date=2027-03-01#year');
+  await expect(page.locator('#today')).toBeHidden();
+  await expect(page.locator('#months .glow')).toHaveCount(65);
+  await checkWidth(page);
+});
+
+test('open garland updates at midnight without a reload',async({page})=>{
+  const before=await page.evaluate(()=>+new Date(2026,11,31,23,59,58));
+  await page.clock.install({time:before-60000});
+  await page.clock.pauseAt(before);
+  await page.goto('/?winter#year');
+  await expect(page.locator('#today')).toContainText('31 декабря');
+  await page.clock.fastForward(3000);
+  await expect(page.locator('#today')).toContainText('1 января');
+  await expect(page.locator('#months .glow')).toHaveCount(7);
+  await expect(page.locator('#hi')).toContainText('С Новым годом');
 });
